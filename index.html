@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MUSIC_045</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;800&family=Syne:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#0d0b0d;--line:#2a2226;--purple:#b794f6;--purple-dim:#4a3a6e;--red:#ff2b44;--text:#f3effb;--muted:#8a809f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#050304}
+body{background:transparent;color:var(--text);font-family:"Vazirmatn",system-ui,sans-serif;padding-bottom:150px;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+
+
+/* background */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#0a0508,#030203 60%,#0a0408)}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);animation:drift 24s ease-in-out infinite alternate}
+.o1{width:540px;height:540px;background:#ff2b44;top:-190px;right:-140px;opacity:.38}
+.o2{width:470px;height:470px;background:#5b2bc4;top:38%;left:-200px;opacity:.2;animation-duration:30s}
+.o3{width:420px;height:420px;background:#ff2b44;bottom:-170px;right:12%;opacity:.2;animation-duration:34s}
+.gridlines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 12%,#000 15%,transparent 80%);mask-image:radial-gradient(ellipse 80% 55% at 50% 12%,#000 15%,transparent 80%)}
+.rings{position:absolute;top:-340px;left:50%;width:1000px;height:1000px;margin-left:-500px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 20px,rgba(255,43,68,.09) 20px 21px);-webkit-mask-image:radial-gradient(circle,#000 25%,transparent 68%);mask-image:radial-gradient(circle,#000 25%,transparent 68%);animation:spin 90s linear infinite}
+.noise{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@keyframes drift{to{transform:translate(70px,50px) scale(1.18)}}
+.logo{text-shadow:0 0 60px rgba(255,43,68,.35)}
+.logo b{text-shadow:0 0 34px rgba(255,43,68,.75)}
+.hero::after{content:"";display:block;width:84px;height:3px;margin:30px auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.search input{background:rgba(255,255,255,.05);backdrop-filter:blur(10px)}
+.soc{backdrop-filter:blur(10px)}
+@media (prefers-reduced-motion:reduce){.orb,.rings{animation:none}}
+
+/* hero */
+.hero{text-align:center;padding:60px 0 28px}
+.logo{font-family:"Syne","Vazirmatn",sans-serif;font-weight:800;font-size:clamp(30px,9vw,96px);white-space:nowrap;line-height:1;letter-spacing:-.03em;direction:ltr;color:var(--text)}
+.logo i{font-style:normal;color:var(--text)}
+.logo b{color:var(--red);font-weight:800}
+.tag{margin-top:12px;color:var(--muted);font-weight:300}
+.search{max-width:440px;margin:26px auto 0}
+.search input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:14px 22px;color:var(--text);font:inherit;font-size:15px;outline:none;text-align:center;transition:border-color .2s,background .2s}
+.search input:focus{border-color:var(--red);background:rgba(255,43,68,.06)}
+.search input::placeholder{color:var(--muted)}
+
+/* pills */
+.pills{display:flex;gap:8px;overflow-x:auto;padding:22px 0 6px;justify-content:center;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:transparent;color:var(--muted);font:inherit;font-size:14px;padding:8px 18px;border-radius:999px;cursor:pointer;transition:all .15s}
+.pill:hover{color:var(--text);border-color:var(--red)}
+.pill.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:500}
+.pill:focus-visible,.card:focus-visible,.pb:focus-visible,.soc:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* groups + cards */
+.group{display:flex;align-items:baseline;gap:10px;margin:34px 0 14px}
+.group h2{font-size:22px;font-weight:800;color:var(--text)}
+.group span{color:var(--muted);font-size:13px}
+.group::after{content:"";flex:1;height:1px;background:linear-gradient(270deg,var(--line),transparent);order:3}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px 10px 14px;cursor:pointer;transition:transform .2s,border-color .2s;position:relative}
+.card:hover{transform:translateY(-4px);border-color:#5a2a33}
+.art{aspect-ratio:1;position:relative;padding:4px}
+.disc{position:absolute;inset:4px;border-radius:50%;background:repeating-radial-gradient(circle,#050505 0 2px,#17131a 2px 4px);box-shadow:0 0 0 2px #1d171c,0 10px 26px rgba(0,0,0,.7);animation:spin 4s linear infinite;animation-play-state:paused}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 25deg,transparent 0 18%,rgba(255,255,255,.1) 24%,transparent 31% 68%,rgba(255,43,68,.16) 75%,transparent 82%)}
+.lab{position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#ff2b44,#7a0f1e);display:grid;place-items:center;font-weight:800;font-size:56px;color:#fff;overflow:hidden;z-index:1}
+.lab::after{content:"";position:absolute;inset:0;border-radius:50%;z-index:3;pointer-events:none;background:conic-gradient(from 25deg,transparent 0 18%,rgba(255,255,255,.16) 24%,transparent 31% 68%,rgba(255,255,255,.09) 75%,transparent 82%),radial-gradient(circle,transparent 0 13%,rgba(0,0,0,.45) 14% 15.5%,transparent 17% 62%,rgba(0,0,0,.28) 100%)}
+.lab img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hole{position:absolute;width:9%;aspect-ratio:1;border-radius:50%;background:#000;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;box-shadow:0 0 0 2px var(--text)}
+.playing .card.active .disc{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.go{position:absolute;bottom:8px;left:8px;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:14px;box-shadow:0 6px 18px rgba(255,43,68,.5);opacity:0;transform:translateY(8px);transition:all .2s;direction:ltr}
+.card:hover .go,.card:focus-visible .go,.card.active .go{opacity:1;transform:none}
+.eq{display:none;gap:3px;align-items:flex-end;height:16px}
+.eq i{width:3px;height:4px;background:#fff;border-radius:2px}
+.card.active{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 12px 36px rgba(255,43,68,.18)}
+.card.active .pl{display:none}
+.card.active .eq{display:flex}
+.playing .card.active .eq i{animation:bar .8s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s!important}.eq i:nth-child(3){animation-delay:.4s!important}
+@keyframes bar{0%,100%{height:4px}50%{height:16px}}
+.name{margin-top:12px;font-weight:500;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.card.active .name{color:var(--red)}
+.sg{color:var(--purple);font-size:12.5px;font-weight:300;padding:0 4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{color:var(--muted);text-align:center;padding:60px 0}
+
+/* footer */
+.foot{margin-top:72px;text-align:center;padding-top:36px;border-top:1px solid var(--line)}
+.foot p{color:var(--muted);margin-bottom:20px}
+.socs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.soc{display:flex;align-items:center;gap:14px;padding:14px 22px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:500;transition:all .2s}
+.soc em{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#3a1a20;font-size:16px}
+.soc small{display:block;color:var(--muted);font-size:12px;direction:ltr;text-align:right}
+.soc:hover{border-color:var(--red);background:rgba(255,43,68,.1)}
+.soc:hover em{background:var(--red)}
+.copy{margin-top:30px;color:var(--muted);font-size:12px;direction:ltr}
+
+/* player */
+.bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:720px;margin:0 auto;background:rgba(14,10,12,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:26px;padding:12px 16px 10px;z-index:10;box-shadow:0 14px 50px rgba(0,0,0,.85)}
+.row{display:flex;align-items:center;gap:12px}
+.bi{flex:1;min-width:0}
+.bn{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bs{color:var(--muted);font-size:12px}
+.ctl{display:flex;align-items:center;gap:8px;direction:ltr}
+.pb{width:38px;height:38px;border-radius:50%;border:0;background:transparent;color:var(--muted);font-size:16px;cursor:pointer;display:grid;place-items:center;transition:color .15s}
+.pb:hover{color:var(--text)}
+.pb.on{color:var(--red)}
+.pb.main{width:50px;height:50px;background:var(--red);color:#fff;font-size:17px;box-shadow:0 6px 20px rgba(255,43,68,.45)}
+.sk{display:flex;align-items:center;gap:10px;direction:ltr;margin-top:6px;font-size:11px;color:var(--muted)}
+.note{color:var(--red);font-size:12px}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;width:100%;height:18px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--red) var(--p,0%),#2d2428 var(--p,0%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:#2d2428}
+input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--red)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;margin-top:-4px}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff}
+@media (max-width:420px){.ctl{gap:2px}.pb{width:34px}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.disc{animation:none}.playing .card.active .eq i{animation:none;height:10px}}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border-color:rgba(255,255,255,.09);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* phone */
+.search input{font-size:16px}
+button,.card,.soc{touch-action:manipulation}
+@media (max-width:560px){
+  .wrap{padding:0 14px}
+  .hero{padding:40px 0 20px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card{padding:8px 8px 12px;border-radius:18px}
+  .name{font-size:14px}
+  .pills{flex-wrap:nowrap;justify-content:flex-start;margin:0 -14px;padding:18px 14px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .pills::-webkit-scrollbar{display:none}
+  .pill{flex:none;white-space:nowrap}
+  .group{margin:26px 0 12px}
+  .group h2{font-size:19px}
+  .socs{flex-direction:column}
+  .soc{width:100%}
+  body{padding-bottom:215px}
+  .bar{left:8px;right:8px;border-radius:22px;padding:12px 14px 8px}
+  .row{flex-wrap:wrap;gap:8px}
+  .bi{flex:1 1 100%;text-align:center}
+  .ctl{flex:1 1 100%;justify-content:center;gap:10px}
+  .pb{width:42px;height:42px}
+  .pb.main{width:54px;height:54px}
+}
+@media (hover:none){.card.active .go{opacity:1}}
+.group{align-items:center}
+.gav{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--red);flex:none}
+html,body{overflow-x:hidden}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="rings"></div><div class="gridlines"></div><div class="noise"></div></div>
+<div class="wrap">
+  <header class="hero">
+    <h1 class="logo"><i>MUSIC</i><b>_045</b></h1>
+    <p class="tag">آهنگ‌های من، یک جا.</p>
+    <div class="search"><input id="q" type="search" placeholder="جستجوی آهنگ یا خواننده" aria-label="جستجو"></div>
+    <div class="pills" id="pills" aria-label="خواننده‌ها"></div>
+  </header>
+
+  <main id="list"></main>
+
+  <footer class="foot">
+    <p>برای آهنگ‌های جدید دنبالم کن.</p>
+    <div class="socs">
+      <a class="soc" href="https://t.me/MUSIC_0_4_5" target="_blank" rel="noopener noreferrer"><em>✈</em><span>کانال تلگرام<small>@MUSIC_0_4_5</small></span></a>
+      <a class="soc" href="https://www.instagram.com/ali_045_amani?knvt=MWxuNm1ob3BwNjQ0cQ==" target="_blank" rel="noopener noreferrer"><em>◎</em><span>پیج اینستاگرام<small>@ali_045_amani</small></span></a>
+    </div>
+    <div class="copy">© MUSIC_045</div>
+  </footer>
+</div>
+
+<div class="bar">
+  <div class="row">
+    <div class="bi"><div class="bn" id="bn">آهنگی انتخاب نشده</div><div class="bs" id="bs">&nbsp;</div></div>
+    <div class="ctl">
+      <button class="pb" id="shuf" aria-label="پخش تصادفی">⇄</button>
+      <button class="pb" id="prev" aria-label="قبلی">⏮</button>
+      <button class="pb main" id="play" aria-label="پخش">▶</button>
+      <button class="pb" id="next" aria-label="بعدی">⏭</button>
+      <button class="pb" id="rep" aria-label="تکرار">↻</button>
+    </div>
+  </div>
+  <div class="sk"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="جلو و عقب"><span id="dur">0:00</span></div>
+  <div class="note" id="note"></div>
+</div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+/* ============ آهنگ‌ها: برای اضافه کردن آهنگ جدید یک خط به این لیست اضافه کن ============
+   name = اسم آهنگ | singer = اسم خواننده | src = آدرس mp3 (مثلاً "songs/ahang1.mp3")
+   cover = عکس کاور (اختیاری، مثلاً "covers/ahang1.jpg")
+================================================================================ */
+const SONGS = [
+  {"name": "QRQ", "singer": "SAJAD", "src": "@RapRelease - QRQ - Sajad Shahi.mp3", "cover": "avatars-nzRHux6sgdsTb1yn-Wj7yyA-t1080x1080.jpg", "cat": "SAJAD"},
+  {"name": "CHEME2", "singer": "MAHYAR", "src": "4_6003768670923267778.mp3", "cover": "Mahyar-Cheme2.jpeg", "cat": "متفرقه"},
+  {"name": "BORO", "singer": "SAJAD", "src": "@RapRelease - Sajad Shahi - BORO.mp3", "cover": "Sajad-Shahi-Boro.webp", "cat": "SAJAD"},
+  {"name": "YE ROO", "singer": "SAJAD", "src": "@TrapSoow Sajad Shahi Matin Fattahi YE ROO.mp3", "cover": "20260715180005.jpg", "cat": "SAJAD"},
+  {"name": "Bache MAN", "singer": "HIPHOPOLOGIST", "src": "Bache Mardom.mp3", "cover": "Hiphopologist-Erfan-Sorrybahar-Bache-Mardom.webp", "cat": "متفرقه"},
+  {"name": "Ghahram ARE", "singer": "HOODADK4", "src": "Ghahram Are.m4a", "cover": "Hoodadk4-Ghahram-Are.webp", "cat": "متفرقه"},
+  {"name": "BAD FAAZ", "singer": "SAJAD", "src": "01. Sajad Shahi - BAD FAAZ.m4a", "cover": "Sajad-Shahi-BAD-FAAZ.webp", "cat": "SAJAD"},
+  {"name": "Telegram", "singer": "OUTLOW", "src": "Telegram - Outlaw.mp3", "cover": "Outlaw - Telegram.jpg", "cat": "متفرقه"},
+  {"name": "DO SE SAL", "singer": "SAJAD", "src": "4_6041948189995573101.m4a", "cover": "20260811174655.jpg", "cat": "SAJAD"},
+  {"name": "CHIE Gonaham", "singer": "NAJJI", "src": "@RapRelease - Chie Gonaham - Naaji.mp3", "cover": "Naaji-NoWhere.jpg", "cat": "متفرقه"},
+  {"name": "TARIKI", "singer": "SAJAD", "src": "@HipHopiFreeArchive.mp3", "cover": "Sajad Shahi - Tariki.jpg", "cat": "SAJAD"},
+  {"name": "3:00AM", "singer": "SAJAD", "src": "Sajad Shahi - 300AM.mp3", "cover": "artworks-ZPICgigzyz2Wa5fr-fJpFRQ-t1080x1080.jpg", "cat": "SAJAD"},
+  {"name": "ME V ME", "singer": "ALI GERAMY", "src": "@RapRelease - Me V Me - Ali Geramy.mp3", "cover": "ab67616d0000b2732548065561c0b50a104e834a.jpeg", "cat": "ALI GERAMY"},
+  {"name": "YadetBIARAM", "singer": "", "src": "Yadet Biaram.m4a", "cover": "images.jpeg", "cat": "متفرقه"},
+  {"name": "NiggaClone", "singer": "ALI GERAMY", "src": "01. Ali Geramy - NiggaClone.m4a", "cover": "20250926130657.jpg", "cat": "ALI GERAMY"},
+  {"name": "MVP", "singer": "ALI GERAMY", "src": "Ali Geramy - MVP.mp3", "cover": "artworks-wwSNHetET5xuVFrm-3jXxJA-t1080x1080.jpg", "cat": "ALI GERAMY"},
+  {"name": "Nothing Like U", "singer": "ALI GERAMY", "src": "Nothing Like U - Ali Geramy.mp3", "cover": "Ali-Geramy-Nothing-Like-U.jpg", "cat": "ALI GERAMY"},
+  {"name": "ARWZO MIKONAM", "singer": "SAMI LOW", "src": "46fe3d33_c1d2_434c_8dbf_db38bc7498a8Arezoo_Mikonam_140_audio_o.m4a", "cover": "20261008210037.jpg", "cat": "SAMI LOW"},
+  {"name": "KHODAFEZ", "singer": "SAMI LOW", "src": "208f93a7_2379_4db6_89d1_74c86765add4Khodafez_140_audio_only_me.m4a", "cover": "SamiLone - Khodafez (1).jpg", "cat": "SAMI LOW"},
+  {"name": "Off-White", "singer": "SAMI LOW", "src": "Off-White - Sami Low, Behzad Leito, Bardia.mp3", "cover": "Sami-Low-ft-Behzad-Leito-ft-Bardia-Off-White.webp", "cat": "SAMI LOW"},
+  {"name": "KHASTAM", "singer": "SAJAD", "src": "01. Sajad Shahi, Ashkan Kagan - Khastam.m4a", "cover": "Sajad Shahi - Khastam.jpg", "cat": "SAJAD"},
+  {"name": "LOVE SICK", "singer": "Gucci Flame", "src": "Gucci Flame - LOVE SICK.m4a", "cover": "Gucci Flame.jpg", "cat": "Gucci Flame"},
+  {"name": "4:AM", "singer": "Gucci Flame", "src": "Gucci Flame - 4AM.m4a", "cover": "Gucci Flame.jpg", "cat": "Gucci Flame"},
+  {"name": "SOBER", "singer": "Gucci Flame", "src": "Gucci Flame - SOBER.m4a", "cover": "Gucci Flame.jpg", "cat": "Gucci Flame"},
+  {"name": "ADDICTED?", "singer": "Gucci Flame", "src": "Gucci Flame - ADDICTED.m4a", "cover": "Gucci Flame.jpg", "cat": "Gucci Flame"},
+  {"name": "TOXIC LUV", "singer": "Gucci Flame", "src": "Gucci Flame - TOXIC LUV.m4a", "cover": "Gucci Flame.jpg", "cat": "Gucci Flame"},
+  {"name": "MA SHIT", "singer": "Gucci Flame", "src": "Gucci Flame - MA SHIT.m4a", "cover": "Gucci Flame.jpg", "cat": "Gucci Flame"},
+  {"name": "DIVOONE", "singer": "Gucci Flame", "src": "Gucci Flame - DIVOONE.m4a", "cover": "Gucci Flame.jpg", "cat": "Gucci Flame"},
+  {"name": "LLF / HEARTLESS", "singer": "Gucci Flame", "src": "Gucci Flame - LLF - HEARTLESS.m4a", "cover": "Gucci Flame.jpg", "cat": "Gucci Flame"},
+  {"name": "HAAL NARAM", "singer": "Gucci Flame", "src": "Gucci Flame - HAAL NARAM.m4a", "cover": "Gucci Flame.jpg", "cat": "Gucci Flame"},
+  {"name": "Before You Gone", "singer": "Dorchi", "src": "Dorchi - Before You Gone.m4a", "cover": "Dorchi.jpg", "cat": "Dorchi"},
+  {"name": "Painful Love", "singer": "Dorchi", "src": "Dorchi - Painful Love.m4a", "cover": "Dorchi.jpg", "cat": "Dorchi"},
+  {"name": "Misoozam", "singer": "Dorchi", "src": "Dorchi - Misoozam.m4a", "cover": "Dorchi.jpg", "cat": "Dorchi"},
+  {"name": "Be Koja Residi", "singer": "Dorchi", "src": "Dorchi - Be Koja Residi.m4a", "cover": "Dorchi.jpg", "cat": "Dorchi"},
+  {"name": "Etemad Nadaram Bet", "singer": "Dorchi", "src": "Dorchi - Etemad Nadaram Bet.m4a", "cover": "Dorchi.jpg", "cat": "Dorchi"},
+  {"name": "SARD", "singer": "Matin Fattahi", "src": "Matin Fattahi - SARD.m4a", "cover": "Matin Fattahi.jpg", "cat": "Matin Fattahi"},
+  {"name": "HAVASAM", "singer": "Matin Fattahi", "src": "Matin Fattahi - HAVASAM.m4a", "cover": "Matin Fattahi.jpg", "cat": "Matin Fattahi"},
+  {"name": "PICHID", "singer": "Matin Fattahi", "src": "Matin Fattahi - PICHID.m4a", "cover": "Matin Fattahi.jpg", "cat": "Matin Fattahi"},
+  {"name": "AROOM", "singer": "Matin Fattahi & Ali Gerami", "src": "Matin Fattahi & Ali Gerami - AROOM.m4a", "cover": "Matin Fattahi.jpg", "cat": "Matin Fattahi"},
+  {"name": "NAMOOND", "singer": "Matin Fattahi", "src": "Matin Fattahi - NAMOOND.m4a", "cover": "Matin Fattahi.jpg", "cat": "Matin Fattahi"},
+  {"name": "Nemikham Bargardi", "singer": "Shayan You", "src": "Shayan You - Nemikham Bargardi.m4a", "cover": "Shayan You.jpg", "cat": "Shayan You"},
+  {"name": "Harfi Nist", "singer": "Shayan You", "src": "Shayan You - Harfi Nist.m4a", "cover": "Shayan You.jpg", "cat": "Shayan You"},
+  {"name": "Ghalbam Ni", "singer": "Amin Tijay & Neemski", "src": "Amin Tijay & Neemski - Ghalbam Ni.m4a", "cover": "Tijay.jpg", "cat": "Tijay"},
+  {"name": "Hess Khoshi Nadaram", "singer": "Amin Tijay", "src": "Amin Tijay - Hess Khoshi Nadaram.m4a", "cover": "Tijay.jpg", "cat": "Tijay"},
+  {"name": "Khastegi", "singer": "Amin Tijay", "src": "Amin Tijay - Khastegi.m4a", "cover": "Tijay.jpg", "cat": "Tijay"},
+  {"name": "Tehran Delgir", "singer": "Amin Tijay & Neemski", "src": "Amin Tijay & Neemski - Tehran Delgir.m4a", "cover": "Tijay.jpg", "cat": "Tijay"},
+  {"name": "Yadegarit", "singer": "Amin Tijay & Neemski", "src": "Amin Tijay & Neemski - Yadegarit.m4a", "cover": "Tijay.jpg", "cat": "Tijay"},
+  {"name": "Matarsak", "singer": "Amin Tijay & Neemski", "src": "Amin Tijay & Neemski - Matarsak.m4a", "cover": "Tijay.jpg", "cat": "Tijay"},
+  {"name": "Donyam Vaysa", "singer": "Amin Tijay", "src": "Amin Tijay - Donyam Vaysa.m4a", "cover": "Tijay.jpg", "cat": "Tijay"}
+];
+
+const DEFAULT_COVER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><radialGradient id="g" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#3a0d16"/><stop offset="1" stop-color="#050304"/></radialGradient></defs><rect width="400" height="400" fill="url(#g)"/><circle cx="200" cy="200" r="150" fill="none" stroke="#ff2b44" stroke-opacity=".22" stroke-width="2"/><circle cx="200" cy="200" r="105" fill="none" stroke="#ff2b44" stroke-opacity=".35" stroke-width="2"/><text x="200" y="168" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="46" fill="#f3effb" letter-spacing="2">MUSIC</text><text x="200" y="262" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="104" fill="#ff2b44">_045</text></svg>');
+const $ = id => document.getElementById(id);
+const audio = $("audio"), list = $("list");
+const CATIMG = {"Gucci Flame": "Gucci Flame.jpg", "Dorchi": "Dorchi.jpg", "Matin Fattahi": "Matin Fattahi.jpg", "Shayan You": "Shayan You.jpg", "Tijay": "Tijay.jpg"};
+const CATS = ["SAJAD", "ALI GERAMY", "SAMI LOW", "Gucci Flame", "Dorchi", "Matin Fattahi", "Shayan You", "Tijay", "متفرقه"];
+const catOf = s => s.cat;
+const singers = CATS.filter(c => SONGS.some(s => s.cat === c));
+let current = -1, cat = "", shown = [], shuffle = false, repeat = false;
+
+function buildPills(){
+  const p = $("pills"); p.innerHTML = "";
+  ["", ...singers].forEach(n => {
+    const b = document.createElement("button");
+    b.className = "pill" + (n === cat ? " on" : "");
+    b.textContent = n || "همه";
+    b.onclick = () => { cat = n;  buildPills(); filter(); };
+    p.appendChild(b);
+  });
+}
+function filter(){
+  const v = $("q").value.trim().toLowerCase();
+  shown = SONGS.map((s, i) => i)
+    .filter(i => (!cat || v || catOf(SONGS[i]) === cat) && (SONGS[i].name + " " + SONGS[i].singer + " " + catOf(SONGS[i])).toLowerCase().includes(v))
+    .sort((a, b) => singers.indexOf(catOf(SONGS[a])) - singers.indexOf(catOf(SONGS[b])));
+  render();
+}
+function render(){
+  list.innerHTML = "";
+  if(!shown.length){ list.innerHTML = '<div class="empty">آهنگی پیدا نشد.</div>'; return; }
+  let grid = null, last = null;
+  shown.forEach(i => {
+    const s = SONGS[i];
+    if(catOf(s) !== last){
+      last = catOf(s);
+      const h = document.createElement("div"); h.className = "group";
+      const t = document.createElement("h2"); t.textContent = last;
+      const c = document.createElement("span"); c.textContent = shown.filter(j => catOf(SONGS[j]) === last).length + " آهنگ";
+      if(CATIMG[last]){ const av = document.createElement("img"); av.className = "gav"; av.alt = ""; av.src = encodeURI(CATIMG[last]); av.onerror = () => av.remove(); h.appendChild(av); }
+      h.append(t, c); list.appendChild(h);
+      grid = document.createElement("div"); grid.className = "grid"; list.appendChild(grid);
+    }
+    const el = document.createElement("div");
+    el.className = "card" + (i === current ? " active" : "");
+    el.tabIndex = 0; el.setAttribute("role", "button");
+    const art = document.createElement("div"); art.className = "art";
+    const disc = document.createElement("div"); disc.className = "disc";
+    const lab = document.createElement("div"); lab.className = "lab";
+    lab.textContent = (s.name || "?").trim().charAt(0);
+    { const im = document.createElement("img"); im.alt = ""; im.src = s.cover ? encodeURI(s.cover) : DEFAULT_COVER; im.onerror = () => { im.onerror = null; im.src = DEFAULT_COVER; }; lab.appendChild(im); }
+    disc.appendChild(lab);
+    const hole = document.createElement("div"); hole.className = "hole";
+    art.append(disc, hole);
+    const go = document.createElement("div"); go.className = "go";
+    go.innerHTML = '<span class="pl">▶</span><span class="eq"><i></i><i></i><i></i></span>';
+    art.appendChild(go);
+    const n = document.createElement("div"); n.className = "name"; n.textContent = s.name;
+    const g = document.createElement("div"); g.className = "sg"; g.textContent = s.singer;
+    el.append(art, n, g);
+    el.onclick = () => choose(i);
+    el.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); choose(i); } };
+    grid.appendChild(el);
+  });
+}
+
+function choose(i){
+  const s = SONGS[i]; current = i;
+  $("bn").textContent = s.name; $("bs").textContent = s.singer; $("note").textContent = "";
+  if("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s.name, artist: s.singer, artwork: s.cover ? [{ src: s.cover }] : [] });
+  if(!s.src){ audio.removeAttribute("src"); $("note").textContent = "فایل این آهنگ هنوز اضافه نشده."; setPlaying(false); render(); return; }
+  audio.src = encodeURI(s.src);
+  audio.play().catch(() => { $("note").textContent = "پخش نشد؛ آدرس فایل را بررسی کن."; });
+  render();
+}
+function step(d){
+  if(!shown.length) return;
+  const pos = shown.indexOf(current); let n;
+  if(shuffle && shown.length > 1){ do { n = Math.floor(Math.random() * shown.length); } while(n === pos); }
+  else n = (pos + d + shown.length) % shown.length;
+  choose(shown[n]);
+}
+function setPlaying(on){
+  document.body.classList.toggle("playing", on);
+  $("play").textContent = on ? "❚❚" : "▶";
+  $("play").setAttribute("aria-label", on ? "توقف" : "پخش");
+}
+function toggle(){
+  if(current < 0){ if(shown.length) choose(shown[0]); return; }
+  if(!audio.getAttribute("src")) return;
+  audio.paused ? audio.play() : audio.pause();
+}
+const fmt = t => isFinite(t) ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0") : "0:00";
+const paint = el => el.style.setProperty("--p", (el.value / el.max * 100) + "%");
+
+$("play").onclick = toggle;
+$("next").onclick = () => step(1);
+$("prev").onclick = () => { if(audio.currentTime > 4) audio.currentTime = 0; else step(-1); };
+$("shuf").onclick = () => { shuffle = !shuffle; $("shuf").classList.toggle("on", shuffle); };
+$("rep").onclick = () => { repeat = !repeat; $("rep").classList.toggle("on", repeat); };
+audio.onplay = () => setPlaying(true);
+audio.onpause = () => setPlaying(false);
+audio.onended = () => repeat ? (audio.currentTime = 0, audio.play()) : step(1);
+audio.onerror = () => { if(audio.getAttribute("src")) $("note").textContent = "فایل پیدا نشد؛ آدرس را بررسی کن."; };
+audio.onloadedmetadata = () => $("dur").textContent = fmt(audio.duration);
+audio.ontimeupdate = () => {
+  if(audio.duration){ $("seek").value = audio.currentTime / audio.duration * 1000; paint($("seek")); }
+  $("cur").textContent = fmt(audio.currentTime);
+};
+$("seek").oninput = e => { paint(e.target); if(audio.duration) audio.currentTime = e.target.value / 1000 * audio.duration; };
+$("q").oninput = filter;
+if("mediaSession" in navigator){
+  navigator.mediaSession.setActionHandler("play", toggle);
+  navigator.mediaSession.setActionHandler("pause", toggle);
+  navigator.mediaSession.setActionHandler("nexttrack", () => step(1));
+  navigator.mediaSession.setActionHandler("previoustrack", () => step(-1));
+}
+
+function fitLogo(){
+  const el = document.querySelector(".logo");
+  el.style.fontSize = "";
+  let fs = parseFloat(getComputedStyle(el).fontSize);
+  while(el.scrollWidth > el.clientWidth && fs > 18){ fs -= 2; el.style.fontSize = fs + "px"; }
+}
+addEventListener("resize", fitLogo);
+addEventListener("load", fitLogo);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitLogo);
+fitLogo();
+
+buildPills(); filter();
+</script>
+</body>
+</html>
