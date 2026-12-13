@@ -1,0 +1,27 @@
+{
+ "name": "MUSIC_045",
+ "short_name": "MUSIC_045",
+ "description": "آهنگ‌های من، یک جا",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#05030a",
+ "theme_color": "#0c0618",
+ "lang": "fa",
+ "dir": "rtl",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

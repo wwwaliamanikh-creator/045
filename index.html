@@ -6,6 +6,10 @@
 <title>MUSIC_045</title>
 <meta name="description" content="MUSIC_045 — آهنگ‌های من، یک جا. بزن رو پخش و گوش بده.">
 <meta name="theme-color" content="#0c0618">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MUSIC_045">
 <meta property="og:title" content="MUSIC_045 🎧">
@@ -218,6 +222,33 @@ input[type=range]::-moz-range-progress{background:linear-gradient(90deg,#b794f6,
 .soc:hover{border-color:#b794f6;background:rgba(183,148,246,.14)}
 .soc:hover em{background:linear-gradient(135deg,#ff2b44,#a855f7)}
 .foot{border-top-color:rgba(183,148,246,.2)}
+
+/* ===== امکانات جدید ===== */
+.acts{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.act{border:1px solid rgba(183,148,246,.35);background:rgba(183,148,246,.08);color:var(--text);font:inherit;font-size:14px;padding:10px 20px;border-radius:999px;cursor:pointer;transition:transform .15s,border-color .15s}
+.act:hover{border-color:#b794f6;transform:translateY(-2px)}
+.act.main{background:linear-gradient(135deg,#ff2b44,#a855f7);border:0;font-weight:800;box-shadow:0 8px 24px rgba(168,85,247,.4)}
+.hb{position:absolute;top:10px;left:10px;z-index:4;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;opacity:.9;font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hb.on{color:#ff2b44;opacity:1}
+.card.hl{animation:hl 1.4s ease 3}
+@keyframes hl{50%{box-shadow:0 0 0 3px #b794f6,0 0 46px rgba(183,148,246,.8)}}
+.npb2{position:absolute;top:4px;right:14px;background:transparent;border:0;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:4px 8px}
+.bi{cursor:pointer}
+#np{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 20px 250px;background:radial-gradient(600px 420px at 50% 20%,rgba(124,77,255,.4),transparent 70%),radial-gradient(500px 360px at 50% 100%,rgba(255,43,68,.2),transparent 70%),#06030c;overflow-y:auto}
+#np.on{display:flex}
+.npx{position:absolute;top:14px;right:16px;background:rgba(183,148,246,.12);border:1px solid rgba(183,148,246,.3);color:#fff;border-radius:999px;width:42px;height:42px;font-size:22px;cursor:pointer}
+.npart{width:min(68vw,300px);aspect-ratio:1;position:relative;padding:6px;margin-top:40px}
+.playing .npart .disc{animation-play-state:running}
+.npt{font-size:24px;font-weight:800;margin-top:22px;max-width:92vw}
+.nps{color:#c4a8ff;margin-top:4px}
+.npbars{display:flex;gap:4px;align-items:flex-end;height:46px;margin-top:20px;direction:ltr}
+.npbars i{width:5px;height:8px;border-radius:3px;background:linear-gradient(180deg,#ff2b44,#b794f6)}
+.playing .npbars i{animation:eqb .7s ease-in-out infinite alternate}
+@keyframes eqb{from{height:6px}to{height:44px}}
+.npz{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:18px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.chip2{border:1px solid rgba(183,148,246,.35);background:rgba(183,148,246,.08);color:var(--text);font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;cursor:pointer}
+.npm{color:#c4a8ff;font-size:13px;margin-top:10px;min-height:18px}
+@media (prefers-reduced-motion:reduce){.playing .npbars i{animation:none;height:24px}.card.hl{animation:none}}
 </style>
 </head>
 <body>
@@ -227,6 +258,7 @@ input[type=range]::-moz-range-progress{background:linear-gradient(90deg,#b794f6,
     <h1 class="logo"><i>MUSIC</i><b>_045</b></h1>
     <p class="tag">آهنگ‌های من، یک جا.</p>
     <div class="search"><input id="q" type="search" placeholder="جستجوی آهنگ یا خواننده" aria-label="جستجو"></div>
+    <div class="acts"><button class="act main" id="pall">▶ پخش همه</button><button class="act" id="psh">⇄ تصادفی</button><button class="act" id="inst" hidden>⬇ نصب روی گوشی</button></div>
     <div class="pills" id="pills" aria-label="خواننده‌ها"></div>
   </header>
 
@@ -243,6 +275,7 @@ input[type=range]::-moz-range-progress{background:linear-gradient(90deg,#b794f6,
 </div>
 
 <div class="bar">
+  <button class="npb2" id="npb" aria-label="باز کردن پلیر بزرگ">⌃</button>
   <div class="row">
     <div class="bi"><div class="bn" id="bn">آهنگی انتخاب نشده</div><div class="bs" id="bs">&nbsp;</div></div>
     <div class="ctl">
@@ -321,15 +354,15 @@ const audio = $("audio"), list = $("list");
 let CATIMG = {"Gucci Flame": "Gucci Flame.jpg", "Dorchi": "Dorchi.jpg", "Matin Fattahi": "Matin Fattahi.jpg", "Shayan You": "Shayan You.jpg", "Tijay": "Tijay.jpg"};
 let CATS = ["SAJAD", "ALI GERAMY", "SAMI LOW", "Gucci Flame", "Dorchi", "Matin Fattahi", "Shayan You", "Tijay", "متفرقه"];
 const catOf = s => s.cat;
-let singers = CATS.filter(c => SONGS.some(s => s.cat === c));
+let singers = CATS.slice();
 let current = -1, cat = "", shown = [], shuffle = false, repeat = false;
 
 function buildPills(){
   const p = $("pills"); p.innerHTML = "";
-  ["", ...singers].forEach(n => {
+  ["", "__new", ...(FAV.size ? ["__fav"] : []), ...singers].forEach(n => {
     const b = document.createElement("button");
     b.className = "pill" + (n === cat ? " on" : "");
-    b.textContent = n || "همه";
+    b.textContent = PILL_LABEL[n] || n || "همه";
     b.onclick = () => { cat = n;  buildPills(); filter(); };
     p.appendChild(b);
   });
@@ -337,23 +370,23 @@ function buildPills(){
 function filter(){
   const v = $("q").value.trim().toLowerCase();
   shown = SONGS.map((s, i) => i)
-    .filter(i => (!cat || v || catOf(SONGS[i]) === cat) && (SONGS[i].name + " " + SONGS[i].singer + " " + catOf(SONGS[i])).toLowerCase().includes(v))
-    .sort((a, b) => singers.indexOf(catOf(SONGS[a])) - singers.indexOf(catOf(SONGS[b])));
+    .filter(i => (!cat || v || inCat(i)) && (SONGS[i].name + " " + SONGS[i].singer + " " + catOf(SONGS[i])).toLowerCase().includes(v))
+    .sort((a, b) => (cat === "__new" && !v) ? b - a : (cat === "__fav" && !v) ? 0 : singers.indexOf(catOf(SONGS[a])) - singers.indexOf(catOf(SONGS[b])));
   render();
 }
 function render(){
   list.innerHTML = "";
-  if(!shown.length){ list.innerHTML = '<div class="empty">آهنگی پیدا نشد.</div>'; return; }
+  if(!shown.length){ list.innerHTML = '<div class="empty">' + (cat && !$("q").value.trim() ? 'هنوز آهنگی تو این دسته نیست.' : 'آهنگی پیدا نشد.') + '</div>'; return; }
   let grid = null, last = null;
   shown.forEach(i => {
     const s = SONGS[i];
-    if(catOf(s) !== last){
+    if(!grid || (!SPECIAL() && catOf(s) !== last)){
       last = catOf(s);
       const h = document.createElement("div"); h.className = "group";
       const t = document.createElement("h2"); t.textContent = last;
       const c = document.createElement("span"); c.textContent = shown.filter(j => catOf(SONGS[j]) === last).length + " آهنگ";
       if(CATIMG[last]){ const av = document.createElement("img"); av.className = "gav"; av.alt = ""; av.src = encodeURI(CATIMG[last]); av.onerror = () => av.remove(); h.appendChild(av); }
-      h.append(t, c); list.appendChild(h);
+      h.append(t, c); if(!SPECIAL()) list.appendChild(h);
       grid = document.createElement("div"); grid.className = "grid"; list.appendChild(grid);
     }
     const el = document.createElement("div");
@@ -370,23 +403,27 @@ function render(){
     const go = document.createElement("div"); go.className = "go";
     go.innerHTML = '<span class="pl">▶</span><span class="eq"><i></i><i></i><i></i></span>';
     art.appendChild(go);
+    const fk = songKey(s), hb = document.createElement("button");
+    hb.className = "hb" + (FAV.has(fk) ? " on" : ""); hb.textContent = "♥"; hb.setAttribute("aria-label", "علاقه‌مندی");
+    hb.onclick = e => { e.stopPropagation(); toggleFav(fk); hb.classList.toggle("on", FAV.has(fk)); };
+    art.appendChild(hb);
     const pc = document.createElement("div"); pc.className = "pc"; pc.dataset.k = songKey(s); showCount(pc); watch(pc);
     const n = document.createElement("div"); n.className = "name"; n.textContent = s.name;
     const g = document.createElement("div"); g.className = "sg"; g.textContent = s.singer;
     el.append(art, n, g, pc);
     el.onclick = () => choose(i);
-    el.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); choose(i); } };
+    el.onkeydown = e => { if(e.target === el && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); choose(i); } };
     grid.appendChild(el);
   });
 }
 
 function choose(i){
   const s = SONGS[i]; current = i;
-  $("bn").textContent = s.name; $("bs").textContent = s.singer; $("note").textContent = "";
+  $("bn").textContent = s.name; $("bs").textContent = s.singer; npUpdate(); $("note").textContent = "";
   if("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: s.name, artist: s.singer, artwork: s.cover ? [{ src: s.cover }] : [] });
   if(!s.src){ audio.removeAttribute("src"); $("note").textContent = "فایل این آهنگ هنوز اضافه نشده."; setPlaying(false); render(); return; }
   audio.src = encodeURI(s.src);
-  audio.play().catch(() => { $("note").textContent = "پخش نشد؛ آدرس فایل را بررسی کن."; });
+  audio.play().catch(e => { $("note").textContent = (e && e.name === "NotAllowedError") ? "برای شروع پخش، دکمه ▶ رو بزن." : "پخش نشد؛ آدرس فایل را بررسی کن."; });
   render();
 }
 function step(d){
@@ -524,7 +561,75 @@ function checkStats(){ location.hash === "#stats" ? openStats() : closeStats(); 
 addEventListener("hashchange", checkStats);
 checkStats();
 
-buildPills(); filter();
+/* ===== علاقه‌مندی، جدیدترین‌ها، اشتراک‌گذاری، پلیر بزرگ، تایمر خواب، نصب ===== */
+const PILL_LABEL = { "__new": "🆕 جدیدترین‌ها", "__fav": "♥ علاقه‌مندی‌ها" };
+let FAV = new Set();
+try { FAV = new Set(JSON.parse(localStorage.getItem("m45fav") || "[]")); } catch(e){}
+const saveFav = () => { try { localStorage.setItem("m45fav", JSON.stringify([...FAV])); } catch(e){} };
+function toggleFav(k){
+  FAV.has(k) ? FAV.delete(k) : FAV.add(k); saveFav();
+  if(cat === "__fav" && !FAV.size) cat = "";
+  buildPills(); if(cat === "__fav" || cat === "") filter();
+}
+const SPECIAL = () => cat.startsWith("__") && !$("q").value.trim();
+function inCat(i){
+  if(cat === "__new") return i >= SONGS.length - 8;
+  if(cat === "__fav") return FAV.has(songKey(SONGS[i]));
+  return catOf(SONGS[i]) === cat;
+}
+$("pall").onclick = () => { if(!shown.length) return; shuffle = false; $("shuf").classList.remove("on"); choose(shown[0]); };
+$("psh").onclick = () => { if(!shown.length) return; shuffle = true; $("shuf").classList.add("on"); choose(shown[Math.floor(Math.random() * shown.length)]); };
+
+let sleepT = null, sleepEnd = 0;
+function npMsg(){ const el = $("npm"); if(!el) return; el.textContent = sleepEnd ? "پخش بعد از حدود " + fa(Math.max(1, Math.ceil((sleepEnd - Date.now()) / 60000))) + " دقیقه متوقف می‌شه." : ""; }
+function setSleep(m){ clearTimeout(sleepT); sleepEnd = 0; if(m > 0){ sleepEnd = Date.now() + m * 60000; sleepT = setTimeout(() => { audio.pause(); sleepEnd = 0; npMsg(); }, m * 60000); } npMsg(); }
+setInterval(npMsg, 20000);
+function npUpdate(){
+  if(!$("np") || current < 0) return;
+  const s = SONGS[current];
+  $("npt").textContent = s.name; $("nps").textContent = s.singer || "";
+  const im = $("npi"); im.onerror = () => { im.onerror = null; im.src = DEFAULT_COVER; };
+  im.src = s.cover ? encodeURI(s.cover) : DEFAULT_COVER;
+}
+function npBuild(){
+  if($("np")) return;
+  const d = document.createElement("div"); d.id = "np";
+  d.innerHTML = '<button class="npx" id="npx" aria-label="بستن">⌄</button>' +
+    '<div class="art npart"><div class="disc"><div class="lab"><img id="npi" alt=""></div></div><div class="hole"></div></div>' +
+    '<div class="npt" id="npt"></div><div class="nps" id="nps"></div>' +
+    '<div class="npbars">' + Array.from({ length: 26 }, (_, i) => '<i style="animation-delay:-' + (((i * 37) % 90) / 100) + 's;animation-duration:' + (0.45 + ((i * 13) % 7) / 10) + 's"></i>').join("") + '</div>' +
+    '<div class="acts"><button class="act" id="npsh">↗ اشتراک‌گذاری</button></div>' +
+    '<div class="npz"><span>تایمر خواب:</span><button class="chip2" data-m="15">۱۵ دقیقه</button><button class="chip2" data-m="30">۳۰ دقیقه</button><button class="chip2" data-m="60">۶۰ دقیقه</button><button class="chip2" data-m="0">خاموش</button></div>' +
+    '<div class="npm" id="npm"></div>';
+  document.body.appendChild(d);
+  $("npx").onclick = () => d.classList.remove("on");
+  $("npsh").onclick = shareSong;
+  d.querySelectorAll(".chip2").forEach(b => b.onclick = () => setSleep(Number(b.dataset.m)));
+}
+function openNP(){ npBuild(); npUpdate(); $("np").classList.add("on"); npMsg(); }
+$("npb").onclick = openNP;
+document.querySelector(".bi").onclick = openNP;
+async function shareSong(){
+  if(current < 0) return;
+  const s = SONGS[current], url = location.origin + location.pathname + "#s=" + songKey(s);
+  const text = s.name + (s.singer ? " — " + s.singer : "") + "  🎧 MUSIC_045";
+  try { if(navigator.share){ await navigator.share({ title: s.name, text, url }); return; } } catch(e){ if(e && e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(url); if($("npm")) $("npm").textContent = "لینک کپی شد."; }
+  catch(e){ prompt("این لینک رو کپی کن:", url); }
+}
+let sharedDone = false;
+function openShared(){
+  if(sharedDone) return; const m = location.hash.match(/^#s=(p-[a-z0-9]+)/); if(!m) return;
+  const i = SONGS.findIndex(sg => songKey(sg) === m[1]); if(i < 0) return;
+  sharedDone = true; cat = ""; $("q").value = ""; buildPills(); filter(); choose(i);
+  setTimeout(() => { const el = document.querySelector(".card.active"); if(el){ el.scrollIntoView({ block: "center", behavior: "smooth" }); el.classList.add("hl"); } }, 350);
+}
+let deferredInstall = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; $("inst").hidden = false; });
+$("inst").onclick = async () => { if(!deferredInstall) return; deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch(e){} deferredInstall = null; $("inst").hidden = true; };
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+buildPills(); filter(); openShared();
 /* ===== لیست آهنگ‌ها از songs.json (با پنل ادمین عوض می‌شه) ===== */
 fetch("songs.json?v=" + Math.floor(Date.now() / 60000), { cache: "no-cache" })
   .then(r => r.ok ? r.json() : Promise.reject())
@@ -535,11 +640,11 @@ fetch("songs.json?v=" + Math.floor(Date.now() / 60000), { cache: "no-cache" })
     CATS = Array.isArray(j.cats) ? j.cats.slice() : [];
     CATIMG = j.catimg || {};
     SONGS.forEach(sg => { if(!CATS.includes(sg.cat)) CATS.push(sg.cat); });
-    singers = CATS.filter(c => SONGS.some(sg => sg.cat === c));
+    singers = CATS.slice();
     current = playing ? SONGS.findIndex(sg => sg.src === playing) : -1;
     counted = current;
     if(cat && !singers.includes(cat)) cat = "";
-    buildPills(); filter();
+    buildPills(); filter(); sharedDone = false; openShared();
   })
   .catch(() => {});
 </script>
