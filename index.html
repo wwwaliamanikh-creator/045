@@ -345,13 +345,21 @@ let SONGS = [
   {"name": "Tehran Delgir", "singer": "Amin Tijay & Neemski", "src": "Amin Tijay & Neemski - Tehran Delgir.m4a", "cover": "Tijay.jpg", "cat": "Tijay"},
   {"name": "Yadegarit", "singer": "Amin Tijay & Neemski", "src": "Amin Tijay & Neemski - Yadegarit.m4a", "cover": "Tijay.jpg", "cat": "Tijay"},
   {"name": "Matarsak", "singer": "Amin Tijay & Neemski", "src": "Amin Tijay & Neemski - Matarsak.m4a", "cover": "Tijay.jpg", "cat": "Tijay"},
-  {"name": "Donyam Vaysa", "singer": "Amin Tijay", "src": "Amin Tijay - Donyam Vaysa.m4a", "cover": "Tijay.jpg", "cat": "Tijay"}
+  {"name": "Donyam Vaysa", "singer": "Amin Tijay", "src": "Amin Tijay - Donyam Vaysa.m4a", "cover": "Tijay.jpg", "cat": "Tijay"},
+  {"name": "SARAM", "singer": "Matin Fattahi & NoTsH & Tlkhoon", "src": "SONG/Matin Fattahi - SARAM.mp3", "cover": "COVER/Matin Fattahi.jpg", "cat": "Matin Fattahi"},
+  {"name": "SLEEPLESS", "singer": "Matin Fattahi & NoTsH & Rowly", "src": "SONG/Matin Fattahi - SLEEPLESS.mp3", "cover": "COVER/Matin Fattahi.jpg", "cat": "Matin Fattahi"},
+  {"name": "ALAN", "singer": "Matin Fattahi & Aminak", "src": "SONG/Matin Fattahi - ALAN.mp3", "cover": "COVER/Matin Fattahi.jpg", "cat": "Matin Fattahi"},
+  {"name": "RAFT", "singer": "Matin Fattahi & NoTsH", "src": "SONG/Matin Fattahi - RAFT.mp3", "cover": "COVER/Matin Fattahi.jpg", "cat": "Matin Fattahi"},
+  {"name": "TANHA", "singer": "Matin Fattahi & NoTsH", "src": "SONG/Matin Fattahi - TANHA.mp3", "cover": "COVER/Matin Fattahi.jpg", "cat": "Matin Fattahi"},
+  {"name": "L.S.D", "singer": "Matin Fattahi & NoTsH", "src": "SONG/Matin Fattahi - L.S.D.mp3", "cover": "COVER/Matin Fattahi.jpg", "cat": "Matin Fattahi"},
+  {"name": "ZAMIN GERDE", "singer": "Matin Fattahi & NoTsH", "src": "SONG/Matin Fattahi - ZAMIN GERDE.mp3", "cover": "COVER/Matin Fattahi.jpg", "cat": "Matin Fattahi"},
+  {"name": "AZAB VEJDAN", "singer": "Matin Fattahi & NoTsH", "src": "SONG/Matin Fattahi - AZAB VEJDAN.mp3", "cover": "COVER/Matin Fattahi.jpg", "cat": "Matin Fattahi"}
 ];
 
 const DEFAULT_COVER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><radialGradient id="g" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#3a0d16"/><stop offset="1" stop-color="#050304"/></radialGradient></defs><rect width="400" height="400" fill="url(#g)"/><circle cx="200" cy="200" r="150" fill="none" stroke="#ff2b44" stroke-opacity=".22" stroke-width="2"/><circle cx="200" cy="200" r="105" fill="none" stroke="#ff2b44" stroke-opacity=".35" stroke-width="2"/><text x="200" y="168" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="46" fill="#f3effb" letter-spacing="2">MUSIC</text><text x="200" y="262" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="104" fill="#ff2b44">_045</text></svg>');
 const $ = id => document.getElementById(id);
 const audio = $("audio"), list = $("list");
-let CATIMG = {"Gucci Flame": "Gucci Flame.jpg", "Dorchi": "Dorchi.jpg", "Matin Fattahi": "Matin Fattahi.jpg", "Shayan You": "Shayan You.jpg", "Tijay": "Tijay.jpg"};
+let CATIMG = {"Gucci Flame": "Gucci Flame.jpg", "Dorchi": "Dorchi.jpg", "Matin Fattahi": "COVER/Matin Fattahi.jpg", "Shayan You": "Shayan You.jpg", "Tijay": "Tijay.jpg"};
 let CATS = ["SAJAD", "ALI GERAMY", "SAMI LOW", "Gucci Flame", "Dorchi", "Matin Fattahi", "Shayan You", "Tijay", "متفرقه"];
 const catOf = s => s.cat;
 let singers = CATS.slice();
