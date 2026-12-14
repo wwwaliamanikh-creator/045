@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>پنل MUSIC_045</title>
+<style>
+:root{--bg:#050304;--card:#0f0c0e;--line:#2a2226;--red:#ff2b44;--text:#f3effb;--muted:#8d8497;--ok:#3ddc84}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(600px 360px at 80% -40px,rgba(255,43,68,.22),transparent 70%),var(--bg);color:var(--text);font-family:system-ui,"Vazirmatn","Segoe UI",Tahoma,sans-serif;min-height:100vh;padding:20px 14px calc(40px + env(safe-area-inset-bottom,0px));font-size:16px;line-height:1.7}
+.w{max-width:560px;margin:0 auto}
+h1{font-size:26px;margin-bottom:4px;direction:ltr;text-align:left;font-weight:800}
+h1 b{color:var(--red)}
+.sub{color:var(--muted);margin-bottom:18px;font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}
+h2{font-size:18px;margin-bottom:12px}
+label{display:block;margin:12px 0 6px;font-size:14px;color:var(--muted)}
+input[type=text],input[type=password],select{width:100%;background:#17121a;border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;padding:12px 14px;outline:none}
+input:focus,select:focus{border-color:var(--red)}
+input[type=file]{width:100%;color:var(--muted);font:inherit;font-size:14px;background:#17121a;border:1px dashed var(--line);border-radius:12px;padding:12px}
+button{font:inherit;cursor:pointer}
+.btn{width:100%;margin-top:18px;background:var(--red);color:#fff;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:17px}
+.btn:disabled{opacity:.5}
+.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:12px;padding:9px 16px;font-size:14px}
+.log{margin-top:14px;font-size:14px;white-space:pre-wrap}
+.log .e{color:#ff6b7d}.log .g{color:var(--ok)}
+.help{font-size:13px;color:var(--muted);margin-top:10px}
+.row{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t span{font-size:12.5px;color:var(--muted)}
+.del{background:transparent;border:1px solid #4a2128;color:#ff6b7d;border-radius:10px;padding:6px 12px;font-size:13px}
+a{color:var(--red)}
+[hidden]{display:none!important}
+
+/* ست با ظاهر جدید سایت */
+:root{--line:#2b2145;--card:#0e0a18}
+body{background:radial-gradient(520px 340px at 85% -40px,rgba(124,77,255,.5),transparent 70%),radial-gradient(520px 340px at 0% 30%,rgba(91,43,214,.3),transparent 70%),radial-gradient(420px 300px at 90% 100%,rgba(255,43,68,.18),transparent 70%),#07040f}
+h1{filter:drop-shadow(0 0 22px rgba(140,90,255,.5))}
+h1 b{background:linear-gradient(90deg,#ff2b44,#b794f6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#b9a6e6}
+.box{background:linear-gradient(160deg,rgba(183,148,246,.12),rgba(255,255,255,.02));border-color:rgba(183,148,246,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+input[type=text],input[type=password],select{background:rgba(183,148,246,.07);border-color:rgba(183,148,246,.28)}
+input:focus,select:focus{border-color:#b794f6;box-shadow:0 0 0 4px rgba(183,148,246,.16)}
+input[type=file]{background:rgba(183,148,246,.07);border-color:rgba(183,148,246,.35)}
+.btn{background:linear-gradient(135deg,#ff2b44,#a855f7);box-shadow:0 10px 28px rgba(168,85,247,.45)}
+.ghost{border-color:rgba(183,148,246,.3);color:#c4b6e0}
+.row{border-bottom-color:rgba(183,148,246,.18)}
+a{color:#c4a8ff}
+.steps{font-size:14px;color:var(--muted);margin-bottom:6px}
+.steps b{color:var(--text);font-weight:600}
+.steps ol{margin:8px 20px 12px 0;padding:0}
+.steps li{margin:4px 0}
+.mk{display:block;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(135deg,#7c4dff,#b794f6);border-radius:12px;padding:12px;font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(5,3,10,.92);z-index:20;overflow:auto;padding:30px 14px}
+.ov .box{max-width:520px;margin:0 auto}
+.ed{background:transparent;border:1px solid rgba(183,148,246,.4);color:#c4a8ff;border-radius:10px;padding:6px 12px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.chp{border:1px solid rgba(183,148,246,.35);background:rgba(183,148,246,.08);color:var(--text);font:inherit;font-size:13.5px;padding:7px 14px;border-radius:999px}
+.chp small{color:var(--muted);margin-right:4px}
+.chp.on{background:linear-gradient(135deg,#8b5cf6,#b794f6);border-color:#b794f6;color:#10061f;font-weight:700}
+.chp.on small{color:#2d1a55}
+.chp.add{border-style:dashed;color:#c4a8ff}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>MUSIC<b>_045</b></h1>
+  <div class="sub">پنل افزودن آهنگ</div>
+
+  <div id="login" class="box">
+    <h2>ورود</h2>
+    <div class="steps">
+      <b>یه بار (حدود ۱ دقیقه) باید کلید ورود بسازی:</b>
+      <ol>
+        <li>روی دکمه‌ی زیر بزن (صفحه‌ی گیت‌هاب باز می‌شه، همه‌چیزش از قبل پر شده).</li>
+        <li>پایین‌تر، تو <b>Repository access</b> گزینه‌ی <b>Only select repositories</b> رو بزن و ریپوی <b>045</b> رو انتخاب کن.</li>
+        <li>اگه <b>Contents</b> روی <b>Read and write</b> نبود، همونو بذار.</li>
+        <li>آخر صفحه <b>Generate token</b> رو بزن، متنی که با <b>github_pat_</b> شروع می‌شه رو کپی کن و همین‌جا بنویس.</li>
+      </ol>
+      <a class="mk" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=music045-admin&description=MUSIC_045+admin+panel&target_name=wwwaliamanikh-creator&expires_in=365&contents=write">ساخت کلید ورود در گیت‌هاب ↗</a>
+    </div>
+    <label for="tok">کلید ورود (توکن)</label>
+    <input id="tok" type="password" autocomplete="off" placeholder="github_pat_...">
+    <button class="btn" id="enter">ورود</button>
+    <div class="log" id="llog"></div>
+    <div class="help">توکن فقط تو همین مرورگر خودت ذخیره می‌شه و جای دیگه‌ای نمی‌ره.</div>
+    <button class="ghost" id="tomanual" style="width:100%;margin-top:16px">ادامه بدون توکن (دستی، با دانلود فایل)</button>
+  </div>
+
+  <div id="manual" class="box" hidden>
+    <h2>افزودن آهنگ (بدون توکن)</h2>
+    <label>دسته‌ها (بزن تا انتخاب بشه)</label>
+    <div class="chips" id="mchips"></div>
+    <label for="mn">اسم آهنگ</label>
+    <input id="mn" type="text" autocomplete="off">
+    <label for="ms">اسم خواننده</label>
+    <input id="ms" type="text" autocomplete="off" list="dls">
+    <label for="mc">دسته</label>
+    <select id="mc"></select>
+    <input id="mcn" type="text" placeholder="اسم دسته جدید" style="margin-top:8px" hidden>
+    <label for="ma">فایل آهنگ</label>
+    <input id="ma" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg">
+    <label for="mv">عکس کاور (اختیاری)</label>
+    <input id="mv" type="file" accept="image/*">
+    <button class="btn" id="mgo">ساخت فایل‌ها</button>
+    <div class="log" id="mlog"></div>
+    <div class="help">بعد از زدن دکمه، ۲ یا ۳ فایل (لیست آهنگ‌ها، آهنگ و کاور) تو پوشه Downloads ذخیره می‌شه. بعدش تو گیت‌هاب ریپو 045 برو <b>Add file</b> و <b>Upload files</b>، همین فایل‌ها رو بکش و <b>Commit changes</b> بزن.</div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 4px">
+    <h2 style="margin-top:16px">افزودن دسته</h2>
+    <label for="mcname">اسم دسته</label>
+    <input id="mcname" type="text" autocomplete="off">
+    <label for="mcimg">عکس دسته (اختیاری)</label>
+    <input id="mcimg" type="file" accept="image/*">
+    <button class="btn" id="mcgo">ساخت فایل‌های دسته</button>
+    <div class="log" id="mclog"></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:22px 0 4px">
+    <h2 style="margin-top:16px">آهنگ‌های سایت <span id="mcnt" style="color:var(--muted);font-weight:400"></span></h2>
+    <div id="mlist"></div>
+    <button class="btn" id="mdl">دانلود لیست جدید (songs.json)</button>
+    <div class="help">بعد از ویرایش یا حذف آهنگ، این دکمه رو بزن و فایل songs.json رو تو گیت‌هاب آپلود کن. حذف فقط آهنگ رو از لیست سایت برمی‌داره و فایلش تو گیت‌هاب می‌مونه.</div>
+    <a class="mk" href="index.html#stats" target="_blank" rel="noopener" style="margin-top:14px">📊 آمار بازدید و پخش سایت ↗</a>
+    <button class="ghost" id="mback" style="margin-top:14px">برگشت</button>
+  </div>
+
+  <div id="app" hidden>
+    <div class="box">
+      <h2>افزودن آهنگ</h2>
+      <label>دسته‌ها (بزن تا انتخاب بشه)</label>
+      <div class="chips" id="chips"></div>
+      <label for="fn">اسم آهنگ</label>
+      <input id="fn" type="text" autocomplete="off">
+      <label for="fs">اسم خواننده</label>
+      <input id="fs" type="text" autocomplete="off" list="dls">
+      <label for="fc">دسته</label>
+      <select id="fc"></select>
+      <input id="fcn" type="text" placeholder="اسم دسته جدید" style="margin-top:8px" hidden>
+      <label for="ff">فایل آهنگ</label>
+      <input id="ff" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg">
+      <label for="fv">عکس کاور (اختیاری)</label>
+      <input id="fv" type="file" accept="image/*">
+      <button class="btn" id="go">آپلود و اضافه کردن</button>
+      <div class="log" id="log"></div>
+      <div class="help">بهتره حجم آهنگ زیر ۱۰ مگابایت باشه تا سایت سریع بمونه. عکس خودکار مربعی و سبک می‌شه.</div>
+    </div>
+
+    <div class="box">
+      <h2>افزودن دسته</h2>
+      <label for="cname">اسم دسته (مثلاً اسم یه خواننده)</label>
+      <input id="cname" type="text" autocomplete="off">
+      <label for="cimg">عکس دسته (اختیاری)</label>
+      <input id="cimg" type="file" accept="image/*">
+      <button class="btn" id="cgo">اضافه کردن دسته</button>
+      <div class="log" id="clog"></div>
+      <div class="help">دسته‌ی جدید بالای سایت کنار بقیه دسته‌ها می‌یاد و تو لیست انتخاب دسته‌ی فرم آهنگ هم هست.</div>
+    </div>
+
+    <div class="box">
+      <h2>آهنگ‌های سایت <span id="cnt" style="color:var(--muted);font-weight:400"></span></h2>
+      <div id="list"></div>
+    </div>
+
+    <div class="box">
+      <h2>ورود با گوشی</h2>
+      <div class="help" style="margin:0 0 10px">این دکمه یه لینک می‌سازه که با بازکردنش تو گوشی، بدون نوشتن کلید وارد پنل می‌شی. لینک رو فقط برای خودت بفرست (مثلاً Saved Messages تلگرام)، چون کلید توشه.</div>
+      <button class="ghost" id="cp">کپی لینک ورود برای گوشی</button>
+      <div class="log" id="cplog"></div>
+    </div>
+    <a class="mk" href="index.html#stats" target="_blank" rel="noopener" style="margin-bottom:14px">📊 آمار بازدید و پخش سایت ↗</a>
+    <button class="ghost" id="out">خروج از پنل</button>
+  </div>
+</div>
+
+<datalist id="dls"></datalist>
+<div id="ed" class="ov" hidden><div class="box">
+  <h2>ویرایش آهنگ</h2>
+  <label for="en">اسم آهنگ</label><input id="en" type="text" autocomplete="off">
+  <label for="es">اسم خواننده</label><input id="es" type="text" autocomplete="off">
+  <label for="ec">دسته</label><select id="ec"></select>
+  <input id="ecn" type="text" placeholder="اسم دسته جدید" style="margin-top:8px" hidden>
+  <div class="log" id="elog"></div>
+  <button class="btn" id="esave">ذخیره</button>
+  <button class="ghost" id="ecancel" style="width:100%;margin-top:10px">انصراف</button>
+</div></div>
+
+<script>
+const BUILTIN = {"cats":["SAJAD","ALI GERAMY","SAMI LOW","Gucci Flame","Dorchi","Matin Fattahi","Shayan You","Tijay","متفرقه"],"catimg":{"Gucci Flame":"Gucci Flame.jpg","Dorchi":"Dorchi.jpg","Matin Fattahi":"Matin Fattahi.jpg","Shayan You":"Shayan You.jpg","Tijay":"Tijay.jpg"},"songs":[{"name":"QRQ","singer":"SAJAD","src":"@RapRelease - QRQ - Sajad Shahi.mp3","cover":"avatars-nzRHux6sgdsTb1yn-Wj7yyA-t1080x1080.jpg","cat":"SAJAD"},{"name":"CHEME2","singer":"MAHYAR","src":"4_6003768670923267778.mp3","cover":"Mahyar-Cheme2.jpeg","cat":"متفرقه"},{"name":"BORO","singer":"SAJAD","src":"@RapRelease - Sajad Shahi - BORO.mp3","cover":"Sajad-Shahi-Boro.webp","cat":"SAJAD"},{"name":"YE ROO","singer":"SAJAD","src":"@TrapSoow Sajad Shahi Matin Fattahi YE ROO.mp3","cover":"20260715180005.jpg","cat":"SAJAD"},{"name":"Bache MAN","singer":"HIPHOPOLOGIST","src":"Bache Mardom.mp3","cover":"Hiphopologist-Erfan-Sorrybahar-Bache-Mardom.webp","cat":"متفرقه"},{"name":"Ghahram ARE","singer":"HOODADK4","src":"Ghahram Are.m4a","cover":"Hoodadk4-Ghahram-Are.webp","cat":"متفرقه"},{"name":"BAD FAAZ","singer":"SAJAD","src":"01. Sajad Shahi - BAD FAAZ.m4a","cover":"Sajad-Shahi-BAD-FAAZ.webp","cat":"SAJAD"},{"name":"Telegram","singer":"OUTLOW","src":"Telegram - Outlaw.mp3","cover":"Outlaw - Telegram.jpg","cat":"متفرقه"},{"name":"DO SE SAL","singer":"SAJAD","src":"4_6041948189995573101.m4a","cover":"20260811174655.jpg","cat":"SAJAD"},{"name":"CHIE Gonaham","singer":"NAJJI","src":"@RapRelease - Chie Gonaham - Naaji.mp3","cover":"Naaji-NoWhere.jpg","cat":"متفرقه"},{"name":"TARIKI","singer":"SAJAD","src":"@HipHopiFreeArchive.mp3","cover":"Sajad Shahi - Tariki.jpg","cat":"SAJAD"},{"name":"3:00AM","singer":"SAJAD","src":"Sajad Shahi - 300AM.mp3","cover":"artworks-ZPICgigzyz2Wa5fr-fJpFRQ-t1080x1080.jpg","cat":"SAJAD"},{"name":"ME V ME","singer":"ALI GERAMY","src":"@RapRelease - Me V Me - Ali Geramy.mp3","cover":"ab67616d0000b2732548065561c0b50a104e834a.jpeg","cat":"ALI GERAMY"},{"name":"YadetBIARAM","singer":"","src":"Yadet Biaram.m4a","cover":"images.jpeg","cat":"متفرقه"},{"name":"NiggaClone","singer":"ALI GERAMY","src":"01. Ali Geramy - NiggaClone.m4a","cover":"20250926130657.jpg","cat":"ALI GERAMY"},{"name":"MVP","singer":"ALI GERAMY","src":"Ali Geramy - MVP.mp3","cover":"artworks-wwSNHetET5xuVFrm-3jXxJA-t1080x1080.jpg","cat":"ALI GERAMY"},{"name":"Nothing Like U","singer":"ALI GERAMY","src":"Nothing Like U - Ali Geramy.mp3","cover":"Ali-Geramy-Nothing-Like-U.jpg","cat":"ALI GERAMY"},{"name":"ARWZO MIKONAM","singer":"SAMI LOW","src":"46fe3d33_c1d2_434c_8dbf_db38bc7498a8Arezoo_Mikonam_140_audio_o.m4a","cover":"20261008210037.jpg","cat":"SAMI LOW"},{"name":"KHODAFEZ","singer":"SAMI LOW","src":"208f93a7_2379_4db6_89d1_74c86765add4Khodafez_140_audio_only_me.m4a","cover":"SamiLone - Khodafez (1).jpg","cat":"SAMI LOW"},{"name":"Off-White","singer":"SAMI LOW","src":"Off-White - Sami Low, Behzad Leito, Bardia.mp3","cover":"Sami-Low-ft-Behzad-Leito-ft-Bardia-Off-White.webp","cat":"SAMI LOW"},{"name":"KHASTAM","singer":"SAJAD","src":"01. Sajad Shahi, Ashkan Kagan - Khastam.m4a","cover":"Sajad Shahi - Khastam.jpg","cat":"SAJAD"},{"name":"LOVE SICK","singer":"Gucci Flame","src":"Gucci Flame - LOVE SICK.m4a","cover":"Gucci Flame.jpg","cat":"Gucci Flame"},{"name":"4:AM","singer":"Gucci Flame","src":"Gucci Flame - 4AM.m4a","cover":"Gucci Flame.jpg","cat":"Gucci Flame"},{"name":"SOBER","singer":"Gucci Flame","src":"Gucci Flame - SOBER.m4a","cover":"Gucci Flame.jpg","cat":"Gucci Flame"},{"name":"ADDICTED?","singer":"Gucci Flame","src":"Gucci Flame - ADDICTED.m4a","cover":"Gucci Flame.jpg","cat":"Gucci Flame"},{"name":"TOXIC LUV","singer":"Gucci Flame","src":"Gucci Flame - TOXIC LUV.m4a","cover":"Gucci Flame.jpg","cat":"Gucci Flame"},{"name":"MA SHIT","singer":"Gucci Flame","src":"Gucci Flame - MA SHIT.m4a","cover":"Gucci Flame.jpg","cat":"Gucci Flame"},{"name":"DIVOONE","singer":"Gucci Flame","src":"Gucci Flame - DIVOONE.m4a","cover":"Gucci Flame.jpg","cat":"Gucci Flame"},{"name":"LLF / HEARTLESS","singer":"Gucci Flame","src":"Gucci Flame - LLF - HEARTLESS.m4a","cover":"Gucci Flame.jpg","cat":"Gucci Flame"},{"name":"HAAL NARAM","singer":"Gucci Flame","src":"Gucci Flame - HAAL NARAM.m4a","cover":"Gucci Flame.jpg","cat":"Gucci Flame"},{"name":"Before You Gone","singer":"Dorchi","src":"Dorchi - Before You Gone.m4a","cover":"Dorchi.jpg","cat":"Dorchi"},{"name":"Painful Love","singer":"Dorchi","src":"Dorchi - Painful Love.m4a","cover":"Dorchi.jpg","cat":"Dorchi"},{"name":"Misoozam","singer":"Dorchi","src":"Dorchi - Misoozam.m4a","cover":"Dorchi.jpg","cat":"Dorchi"},{"name":"Be Koja Residi","singer":"Dorchi","src":"Dorchi - Be Koja Residi.m4a","cover":"Dorchi.jpg","cat":"Dorchi"},{"name":"Etemad Nadaram Bet","singer":"Dorchi","src":"Dorchi - Etemad Nadaram Bet.m4a","cover":"Dorchi.jpg","cat":"Dorchi"},{"name":"SARD","singer":"Matin Fattahi","src":"Matin Fattahi - SARD.m4a","cover":"Matin Fattahi.jpg","cat":"Matin Fattahi"},{"name":"HAVASAM","singer":"Matin Fattahi","src":"Matin Fattahi - HAVASAM.m4a","cover":"Matin Fattahi.jpg","cat":"Matin Fattahi"},{"name":"PICHID","singer":"Matin Fattahi","src":"Matin Fattahi - PICHID.m4a","cover":"Matin Fattahi.jpg","cat":"Matin Fattahi"},{"name":"AROOM","singer":"Matin Fattahi & Ali Gerami","src":"Matin Fattahi & Ali Gerami - AROOM.m4a","cover":"Matin Fattahi.jpg","cat":"Matin Fattahi"},{"name":"NAMOOND","singer":"Matin Fattahi","src":"Matin Fattahi - NAMOOND.m4a","cover":"Matin Fattahi.jpg","cat":"Matin Fattahi"},{"name":"Nemikham Bargardi","singer":"Shayan You","src":"Shayan You - Nemikham Bargardi.m4a","cover":"Shayan You.jpg","cat":"Shayan You"},{"name":"Harfi Nist","singer":"Shayan You","src":"Shayan You - Harfi Nist.m4a","cover":"Shayan You.jpg","cat":"Shayan You"},{"name":"Ghalbam Ni","singer":"Amin Tijay & Neemski","src":"Amin Tijay & Neemski - Ghalbam Ni.m4a","cover":"Tijay.jpg","cat":"Tijay"},{"name":"Hess Khoshi Nadaram","singer":"Amin Tijay","src":"Amin Tijay - Hess Khoshi Nadaram.m4a","cover":"Tijay.jpg","cat":"Tijay"},{"name":"Khastegi","singer":"Amin Tijay","src":"Amin Tijay - Khastegi.m4a","cover":"Tijay.jpg","cat":"Tijay"},{"name":"Tehran Delgir","singer":"Amin Tijay & Neemski","src":"Amin Tijay & Neemski - Tehran Delgir.m4a","cover":"Tijay.jpg","cat":"Tijay"},{"name":"Yadegarit","singer":"Amin Tijay & Neemski","src":"Amin Tijay & Neemski - Yadegarit.m4a","cover":"Tijay.jpg","cat":"Tijay"},{"name":"Matarsak","singer":"Amin Tijay & Neemski","src":"Amin Tijay & Neemski - Matarsak.m4a","cover":"Tijay.jpg","cat":"Tijay"},{"name":"Donyam Vaysa","singer":"Amin Tijay","src":"Amin Tijay - Donyam Vaysa.m4a","cover":"Tijay.jpg","cat":"Tijay"}]};
+const OWNER = "wwwaliamanikh-creator", REPO = "045", API = "https://api.github.com";
+const $ = id => document.getElementById(id);
+let TOKEN = "", BRANCH = "main", DATA = null;
+try { TOKEN = localStorage.getItem("m45tok") || ""; } catch(e){}
+if(location.hash.startsWith("#t=")){
+  TOKEN = decodeURIComponent(location.hash.slice(3)).trim();
+  try { history.replaceState(null, "", location.pathname + location.search); } catch(e){}
+}
+
+const hdr = body => ({ Authorization: "Bearer " + TOKEN, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(body ? { "Content-Type": "application/json" } : {}) });
+async function gh(method, path, body){
+  try {
+    const r = await fetch(API + path, { method, headers: hdr(body), body: body ? JSON.stringify(body) : undefined });
+    let j = null; try { j = await r.json(); } catch(e){}
+    return { ok: r.ok, status: r.status, j };
+  } catch(e){ return { ok: false, status: 0, j: null }; }
+}
+const enc = p => p.split("/").map(encodeURIComponent).join("/");
+const repoPath = p => "/repos/" + OWNER + "/" + REPO + "/contents/" + enc(p);
+const utf8b64 = t => btoa(unescape(encodeURIComponent(t)));
+const b64utf8 = b => decodeURIComponent(escape(atob(b.replace(/\s/g, ""))));
+const blobB64 = blob => new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(String(f.result).split(",")[1]); f.onerror = rej; f.readAsDataURL(blob); });
+function say(el, msg, cls){ const d = document.createElement("div"); if(cls) d.className = cls; d.textContent = msg; el.appendChild(d); }
+function clean(t){
+  t = (t || "").replace(/ə/g, "e").replace(/Ə/g, "E").replace(/ı/g, "i").replace(/İ/g, "I");
+  t = t.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+  t = t.replace(/[^A-Za-z0-9 &@,()\-_.]+/g, " ").replace(/\s+/g, " ").trim();
+  return t;
+}
+
+function applyEdit(d, src, v){
+  const t = d.songs.find(x => x.src === src);
+  if(t){ t.name = v.name; t.singer = v.singer; t.cat = v.cat; }
+  if(!d.cats.includes(v.cat)){ const i = d.cats.indexOf("متفرقه"); if(i >= 0) d.cats.splice(i, 0, v.cat); else d.cats.push(v.cat); }
+}
+let EDIT = null;
+function openEdit(s, cats, save){
+  EDIT = { save };
+  $("en").value = s.name; $("es").value = s.singer || "";
+  const sel = $("ec"); sel.innerHTML = "";
+  cats.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; if(c === s.cat) o.selected = true; sel.appendChild(o); });
+  const n = document.createElement("option"); n.value = "__new"; n.textContent = "＋ دسته جدید…"; sel.appendChild(n);
+  $("ecn").hidden = true; $("ecn").value = ""; $("elog").innerHTML = ""; $("ed").hidden = false;
+}
+$("ec").onchange = () => { $("ecn").hidden = $("ec").value !== "__new"; };
+$("ecancel").onclick = () => { $("ed").hidden = true; };
+$("esave").onclick = async () => {
+  const name = $("en").value.trim(), singer = $("es").value.trim();
+  let cat = $("ec").value; if(cat === "__new") cat = $("ecn").value.trim();
+  const l = $("elog"); l.innerHTML = "";
+  if(!name || !cat){ say(l, "اسم آهنگ و دسته رو پر کن.", "e"); return; }
+  $("esave").disabled = true;
+  const err = await EDIT.save({ name, singer, cat });
+  $("esave").disabled = false;
+  if(err){ say(l, "ذخیره نشد: " + err, "e"); return; }
+  $("ed").hidden = true;
+};
+const clone = o => JSON.parse(JSON.stringify(o));
+const count = (data, c) => data.songs.filter(x => x.cat === c).length;
+function paintChips(boxId, selId){
+  const v = $(selId).value;
+  document.querySelectorAll("#" + boxId + " .chp").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+}
+function renderChips(boxId, data, selId, newId){
+  const box = $(boxId); box.innerHTML = "";
+  const mk = (label, val, n, cls) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "chp" + (cls ? " " + cls : ""); b.dataset.v = val;
+    b.textContent = label; if(n !== null){ const sm = document.createElement("small"); sm.textContent = "(" + n + ")"; b.appendChild(sm); }
+    b.onclick = () => {
+      $(selId).value = val; $(newId).hidden = val !== "__new"; paintChips(boxId, selId);
+      if(val === "__new") $(newId).focus();
+    };
+    box.appendChild(b);
+  };
+  data.cats.forEach(c => mk(c, c, count(data, c)));
+  mk("＋ دسته جدید", "__new", null, "add");
+  paintChips(boxId, selId);
+}
+function fillSingers(data){
+  const dl = $("dls"); dl.innerHTML = "";
+  [...new Set(data.songs.map(x => x.singer).filter(Boolean))].forEach(n => { const o = document.createElement("option"); o.value = n; dl.appendChild(o); });
+}
+function singerToCat(singerEl, selEl, data, boxId, newId){
+  singerEl.addEventListener("input", () => {
+    const m = data().songs.find(x => x.singer && x.singer.toLowerCase() === singerEl.value.trim().toLowerCase());
+    if(m && data().cats.includes(m.cat)){ selEl.value = m.cat; $(newId).hidden = true; paintChips(boxId, selEl.id); }
+  });
+}
+async function login(){
+  const l = $("llog"); l.innerHTML = "";
+  TOKEN = $("tok").value.trim() || TOKEN;
+  if(!TOKEN){ say(l, "توکن رو بنویس.", "e"); return; }
+  say(l, "در حال بررسی…");
+  const r = await gh("GET", "/repos/" + OWNER + "/" + REPO);
+  l.innerHTML = "";
+  if(r.status === 0){ say(l, "اینترنت یا فیلترشکن رو چک کن؛ به گیت‌هاب وصل نشد.", "e"); return; }
+  if(r.status === 401){ say(l, "توکن اشتباهه یا منقضی شده. یه توکن جدید بساز.", "e"); return; }
+  if(r.status === 404 || r.status === 403){ say(l, "این توکن به ریپوی " + REPO + " دسترسی نداره.", "e"); return; }
+  if(!r.ok){ say(l, "ارور از گیت‌هاب: " + r.status, "e"); return; }
+  if(r.j && r.j.permissions && r.j.permissions.push === false){ say(l, "این توکن اجازه نوشتن نداره. باید Contents رو روی Read and write بذاری.", "e"); return; }
+  BRANCH = (r.j && r.j.default_branch) || "main";
+  try { localStorage.setItem("m45tok", TOKEN); } catch(e){}
+  $("tok").value = "";
+  await openApp();
+}
+
+async function readData(){
+  const r = await gh("GET", repoPath("songs.json") + "?ref=" + encodeURIComponent(BRANCH));
+  if(r.status === 404){ const d = clone(BUILTIN); return { d, sha: null }; }
+  if(!r.ok) return { err: "نتونستم لیست آهنگ‌ها رو بخونم (" + r.status + ")." };
+  let d; try { d = JSON.parse(b64utf8(r.j.content)); } catch(e){ return { err: "فایل songs.json خرابه." }; }
+  if(!d || !Array.isArray(d.songs)) return { err: "فایل songs.json ساختار درستی نداره." };
+  d.cats = Array.isArray(d.cats) ? d.cats : []; d.catimg = d.catimg || {};
+  return { d, sha: r.j.sha };
+}
+
+async function openApp(){
+  $("login").hidden = true; $("app").hidden = false;
+  $("list").textContent = "در حال گرفتن لیست…";
+  const x = await readData();
+  if(x.err){ $("list").textContent = ""; say($("list"), x.err, "e"); return; }
+  DATA = x.d; fillCats(); renderList();
+}
+
+function fillCats(){
+  const sel = $("fc"); sel.innerHTML = "";
+  DATA.cats.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c + " (" + count(DATA, c) + ")"; sel.appendChild(o); });
+  const n = document.createElement("option"); n.value = "__new"; n.textContent = "＋ دسته جدید…"; sel.appendChild(n);
+  $("fcn").hidden = true;
+  renderChips("chips", DATA, "fc", "fcn"); fillSingers(DATA);
+}
+$("fc").onchange = () => { $("fcn").hidden = $("fc").value !== "__new"; paintChips("chips", "fc"); };
+singerToCat($("fs"), $("fc"), () => DATA, "chips", "fcn");
+
+function renderList(){
+  const L = $("list"); L.innerHTML = "";
+  $("cnt").textContent = "(" + DATA.songs.length + ")";
+  DATA.songs.forEach(s => {
+    const r = document.createElement("div"); r.className = "row";
+    const t = document.createElement("div"); t.className = "t";
+    const b = document.createElement("b"); b.textContent = s.name;
+    const sp = document.createElement("span"); sp.textContent = (s.singer ? s.singer + " · " : "") + s.cat;
+    t.append(b, sp);
+    const d = document.createElement("button"); d.className = "del"; d.textContent = "حذف";
+    d.onclick = () => removeSong(s);
+    const e = document.createElement("button"); e.className = "ed"; e.textContent = "ویرایش";
+    e.onclick = () => openEdit(s, DATA.cats, async v => {
+      const w = await writeData(dd => applyEdit(dd, s.src, v), "Edit song: " + v.name);
+      if(w.err) return w.err; fillCats(); renderList(); return null;
+    });
+    r.append(t, e, d); L.appendChild(r);
+  });
+}
+
+async function squareJpeg(file, max){
+  let bmp;
+  try { bmp = await createImageBitmap(file); }
+  catch(e){
+    bmp = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = URL.createObjectURL(file); });
+  }
+  const w = bmp.width, h = bmp.height, m = Math.min(w, h), out = Math.min(max || 600, m);
+  const c = document.createElement("canvas"); c.width = c.height = out;
+  c.getContext("2d").drawImage(bmp, (w - m) / 2, (h - m) / 2, m, m, 0, 0, out, out);
+  return await new Promise(res => c.toBlob(res, "image/jpeg", 0.85));
+}
+
+async function putNew(path, b64, msg){
+  let p = path;
+  for(let i = 0; i < 3; i++){
+    const r = await gh("PUT", repoPath(p), { message: msg, content: b64, branch: BRANCH });
+    if(r.ok) return { path: p };
+    if(r.status === 422){ p = path.replace(/(\.[^.]+)$/, "-" + (Date.now() % 100000) + "$1"); continue; }
+    return { err: r.status, msg: r.j && r.j.message };
+  }
+  return { err: 422 };
+}
+
+async function writeData(mutate, msg){
+  for(let i = 0; i < 3; i++){
+    const x = await readData();
+    if(x.err) return { err: x.err };
+    mutate(x.d);
+    const r = await gh("PUT", repoPath("songs.json"), { message: msg, content: utf8b64(JSON.stringify(x.d, null, 1)), ...(x.sha ? { sha: x.sha } : {}), branch: BRANCH });
+    if(r.ok){ DATA = x.d; return { ok: true }; }
+    if(r.status !== 409 && r.status !== 422) return { err: "ارور " + r.status + (r.j && r.j.message ? " — " + r.j.message : "") };
+  }
+  return { err: "همزمان تغییر داده شد؛ دوباره امتحان کن." };
+}
+
+async function addSong(){
+  const log = $("log"); log.innerHTML = "";
+  const name = $("fn").value.trim(), singer = $("fs").value.trim();
+  let cat = $("fc").value; if(cat === "__new") cat = $("fcn").value.trim();
+  const af = $("ff").files[0], vf = $("fv").files[0];
+  if(!name){ say(log, "اسم آهنگ رو بنویس.", "e"); return; }
+  if(!cat){ say(log, "یه دسته انتخاب کن.", "e"); return; }
+  if(!af){ say(log, "فایل آهنگ رو انتخاب کن.", "e"); return; }
+  if(af.size > 90e6){ say(log, "حجم آهنگ بیشتر از ۹۰ مگابایته؛ نمی‌شه.", "e"); return; }
+  $("go").disabled = true;
+  try {
+    const base = (clean(singer) && clean(name)) ? clean(singer) + " - " + clean(name) : (clean(name) || clean(singer) || "song-" + Date.now());
+    const ext = (af.name.split(".").pop() || "mp3").toLowerCase().replace(/[^a-z0-9]/g, "") || "mp3";
+    say(log, "۱ از ۳: آپلود آهنگ…");
+    const a = await putNew("SONG/" + base + "." + ext, await blobB64(af), "Add song: " + name);
+    if(a.err){ say(log, "آپلود آهنگ نشد (" + a.err + (a.msg ? " — " + a.msg : "") + ").", "e"); return; }
+    let coverPath = "";
+    if(vf){
+      say(log, "۲ از ۳: آپلود عکس…");
+      const cb = await squareJpeg(vf);
+      const c = await putNew("COVER/" + base + ".jpg", await blobB64(cb), "Add cover: " + name);
+      if(c.err) say(log, "عکس آپلود نشد ولی آهنگ اضافه می‌شه.", "e"); else coverPath = c.path;
+    }
+    say(log, "۳ از ۳: اضافه کردن به لیست سایت…");
+    const w = await writeData(d => {
+      if(!d.cats.includes(cat)){ const i = d.cats.indexOf("متفرقه"); if(i >= 0) d.cats.splice(i, 0, cat); else d.cats.push(cat); }
+      d.songs.push({ name, singer, src: a.path, cover: coverPath, cat });
+    }, "Add to list: " + name);
+    if(w.err){ say(log, "آهنگ آپلود شد ولی تو لیست نیامد: " + w.err, "e"); return; }
+    say(log, "✓ انجام شد. حدود ۱ تا ۲ دقیقه دیگه تو سایت میاد (با Ctrl+F5 یا بستن و باز کردن تب).", "g");
+    $("fn").value = ""; $("fs").value = ""; $("ff").value = ""; $("fv").value = ""; $("fcn").value = "";
+    fillCats(); renderList();
+  } catch(e){
+    say(log, "یه مشکل پیش اومد: " + (e && e.message ? e.message : e), "e");
+  } finally { $("go").disabled = false; }
+}
+
+async function addCat(){
+  const log = $("clog"); log.innerHTML = "";
+  const name = $("cname").value.trim(), vf = $("cimg").files[0];
+  if(!name){ say(log, "اسم دسته رو بنویس.", "e"); return; }
+  if(DATA.cats.includes(name)){ say(log, "این دسته از قبل هست.", "e"); return; }
+  $("cgo").disabled = true;
+  try {
+    let imgPath = "";
+    if(vf){
+      say(log, "آپلود عکس…");
+      const c = await putNew("COVER/Category " + (clean(name) || Date.now()) + ".jpg", await blobB64(await squareJpeg(vf, 300)), "Add category image: " + name);
+      if(c.err) say(log, "عکس آپلود نشد ولی دسته اضافه می‌شه.", "e"); else imgPath = c.path;
+    }
+    const w = await writeData(d => {
+      if(!d.cats.includes(name)){ const i = d.cats.indexOf("متفرقه"); if(i >= 0) d.cats.splice(i, 0, name); else d.cats.push(name); }
+      if(imgPath) d.catimg[name] = imgPath;
+    }, "Add category: " + name);
+    log.innerHTML = "";
+    if(w.err){ say(log, "دسته اضافه نشد: " + w.err, "e"); return; }
+    say(log, "✓ دسته اضافه شد. حدود ۱ تا ۲ دقیقه دیگه تو سایت میاد.", "g");
+    $("cname").value = ""; $("cimg").value = ""; fillCats(); renderList();
+  } catch(e){ say(log, "یه مشکل پیش اومد: " + (e && e.message ? e.message : e), "e"); }
+  finally { $("cgo").disabled = false; }
+}
+
+async function removeSong(s){
+  if(!confirm("«" + s.name + "» از سایت حذف بشه؟")) return;
+  const log = $("log"); log.innerHTML = ""; say(log, "در حال حذف…");
+  const w = await writeData(d => { d.songs = d.songs.filter(x => x.src !== s.src); }, "Remove song: " + s.name);
+  if(w.err){ log.innerHTML = ""; say(log, "حذف نشد: " + w.err, "e"); return; }
+  for(const p of [s.src, s.cover]){
+    if(p && (p.startsWith("SONG/") || p.startsWith("COVER/"))){
+      const m = await gh("GET", repoPath(p) + "?ref=" + encodeURIComponent(BRANCH));
+      if(m.ok && m.j && m.j.sha) await gh("DELETE", repoPath(p), { message: "Delete file", sha: m.j.sha, branch: BRANCH });
+    }
+  }
+  log.innerHTML = ""; say(log, "✓ حذف شد.", "g"); renderList();
+}
+
+let MDATA = null;
+function fillMCats(){
+  const sel = $("mc"); sel.innerHTML = "";
+  MDATA.cats.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c + " (" + count(MDATA, c) + ")"; sel.appendChild(o); });
+  const n = document.createElement("option"); n.value = "__new"; n.textContent = "＋ دسته جدید…"; sel.appendChild(n);
+  $("mcn").hidden = true;
+  renderChips("mchips", MDATA, "mc", "mcn"); fillSingers(MDATA);
+}
+$("mc").onchange = () => { $("mcn").hidden = $("mc").value !== "__new"; paintChips("mchips", "mc"); };
+singerToCat($("ms"), $("mc"), () => MDATA || BUILTIN, "mchips", "mcn");
+$("tomanual").onclick = async () => {
+  $("login").hidden = true; $("manual").hidden = false;
+  const l = $("mlog"); l.innerHTML = "";
+  if(!MDATA){
+    try { const r = await fetch("songs.json?v=" + Date.now(), { cache: "no-store" }); if(!r.ok) throw 0; MDATA = await r.json(); }
+    catch(e){ MDATA = null; }
+    if(!MDATA || !Array.isArray(MDATA.songs)){ MDATA = clone(BUILTIN); say(l, "فایل songs.json هنوز تو سایت نیست؛ لیست داخلی خود پنل (با همه دسته‌ها) استفاده شد. اون رو هم همراه فایل‌های جدید آپلود کن.", "e"); }
+    MDATA.cats = Array.isArray(MDATA.cats) ? MDATA.cats : []; MDATA.catimg = MDATA.catimg || {};
+  }
+  fillMCats(); mrender();
+};
+function mrender(){
+  const L = $("mlist"); L.innerHTML = ""; if(!MDATA) return;
+  $("mcnt").textContent = "(" + MDATA.songs.length + ")";
+  MDATA.songs.forEach(s => {
+    const r = document.createElement("div"); r.className = "row";
+    const t = document.createElement("div"); t.className = "t";
+    const b = document.createElement("b"); b.textContent = s.name;
+    const sp = document.createElement("span"); sp.textContent = (s.singer ? s.singer + " · " : "") + s.cat;
+    t.append(b, sp);
+    const e = document.createElement("button"); e.className = "ed"; e.textContent = "ویرایش";
+    e.onclick = () => openEdit(s, MDATA.cats, async v => { applyEdit(MDATA, s.src, v); fillMCats(); mrender(); return null; });
+    const d = document.createElement("button"); d.className = "del"; d.textContent = "حذف";
+    d.onclick = () => { if(!confirm("«" + s.name + "» از لیست سایت حذف بشه؟")) return; MDATA.songs = MDATA.songs.filter(x => x.src !== s.src); mrender(); };
+    r.append(t, e, d); L.appendChild(r);
+  });
+}
+$("mdl").onclick = () => { if(MDATA) download(new Blob([JSON.stringify(MDATA, null, 1)], { type: "application/json" }), "songs.json"); };
+$("mback").onclick = () => { $("manual").hidden = true; $("login").hidden = false; };
+function download(blob, name){
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+$("mgo").onclick = async () => {
+  const log = $("mlog"); log.innerHTML = "";
+  if(!MDATA){ say(log, "لیست آهنگ‌ها لود نشده.", "e"); return; }
+  const name = $("mn").value.trim(), singer = $("ms").value.trim();
+  let cat = $("mc").value; if(cat === "__new") cat = $("mcn").value.trim();
+  const af = $("ma").files[0], vf = $("mv").files[0];
+  if(!name){ say(log, "اسم آهنگ رو بنویس.", "e"); return; }
+  if(!cat){ say(log, "یه دسته انتخاب کن.", "e"); return; }
+  if(!af){ say(log, "فایل آهنگ رو انتخاب کن.", "e"); return; }
+  $("mgo").disabled = true;
+  try {
+    const base = (clean(singer) && clean(name)) ? clean(singer) + " - " + clean(name) : (clean(name) || clean(singer) || "song-" + Date.now());
+    const ext = (af.name.split(".").pop() || "mp3").toLowerCase().replace(/[^a-z0-9]/g, "") || "mp3";
+    const audioName = base + "." + ext;
+    let coverName = "", coverBlob = null;
+    if(vf){ coverBlob = await squareJpeg(vf); coverName = base + ".jpg"; }
+    const d = JSON.parse(JSON.stringify(MDATA));
+    if(!d.cats.includes(cat)){ const i = d.cats.indexOf("متفرقه"); if(i >= 0) d.cats.splice(i, 0, cat); else d.cats.push(cat); }
+    d.songs.push({ name, singer, src: audioName, cover: coverName, cat });
+    const files = [["songs.json", new Blob([JSON.stringify(d, null, 1)], { type: "application/json" })], [audioName, af]];
+    if(coverBlob) files.push([coverName, coverBlob]);
+    for(const [n, b] of files){ download(b, n); await wait(700); }
+    MDATA = d; mrender();
+    say(log, "✓ " + files.length + " فایل دانلود شد:", "g");
+    files.forEach(([n]) => say(log, "• " + n));
+    say(log, "حالا تو گیت‌هاب ریپو 045، Add file و بعد Upload files رو بزن، همین فایل‌ها رو از Downloads بکش و Commit changes بزن. اگه مرورگر پرسید «چند فایل دانلود بشه؟»، اجازه بده.", "g");
+    $("mn").value = ""; $("ms").value = ""; $("ma").value = ""; $("mv").value = ""; $("mcn").value = ""; fillMCats();
+  } catch(e){
+    say(log, "یه مشکل پیش اومد: " + (e && e.message ? e.message : e), "e");
+  } finally { $("mgo").disabled = false; }
+};
+$("mcgo").onclick = async () => {
+  const log = $("mclog"); log.innerHTML = "";
+  if(!MDATA){ say(log, "لیست آهنگ‌ها لود نشده.", "e"); return; }
+  const name = $("mcname").value.trim(), vf = $("mcimg").files[0];
+  if(!name){ say(log, "اسم دسته رو بنویس.", "e"); return; }
+  if(MDATA.cats.includes(name)){ say(log, "این دسته از قبل هست.", "e"); return; }
+  $("mcgo").disabled = true;
+  try {
+    const d = JSON.parse(JSON.stringify(MDATA));
+    const i = d.cats.indexOf("متفرقه"); if(i >= 0) d.cats.splice(i, 0, name); else d.cats.push(name);
+    const files = [];
+    if(vf){ const img = "Category " + (clean(name) || Date.now()) + ".jpg"; d.catimg[name] = img; files.push([img, await squareJpeg(vf, 300)]); }
+    files.unshift(["songs.json", new Blob([JSON.stringify(d, null, 1)], { type: "application/json" })]);
+    for(const [n, b] of files){ download(b, n); await wait(700); }
+    MDATA = d; mrender();
+    say(log, "✓ " + files.length + " فایل دانلود شد:", "g");
+    files.forEach(([n]) => say(log, "• " + n));
+    say(log, "حالا تو گیت‌هاب ریپو 045، Add file و بعد Upload files رو بزن، این فایل‌ها رو بکش و Commit changes بزن.", "g");
+    $("mcname").value = ""; $("mcimg").value = ""; fillMCats();
+  } catch(e){ say(log, "یه مشکل پیش اومد: " + (e && e.message ? e.message : e), "e"); }
+  finally { $("mcgo").disabled = false; }
+};
+$("enter").onclick = login;
+$("tok").addEventListener("keydown", e => { if(e.key === "Enter") login(); });
+$("go").onclick = addSong;
+$("cgo").onclick = addCat;
+$("cp").onclick = async () => {
+  const url = location.origin + location.pathname + "#t=" + encodeURIComponent(TOKEN);
+  try { await navigator.clipboard.writeText(url); $("cplog").innerHTML = ""; say($("cplog"), "کپی شد. تو تلگرام برای خودت بفرستش و تو گوشی بازش کن.", "g"); }
+  catch(e){ prompt("این لینک رو کپی کن:", url); }
+};
+$("out").onclick = () => { try { localStorage.removeItem("m45tok"); } catch(e){} TOKEN = ""; $("app").hidden = true; $("login").hidden = false; };
+if(TOKEN){ $("tok").value = ""; login(); }
+</script>
+</body>
+</html>
