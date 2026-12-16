@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ویدیوها — MUSIC_045</title>
+<meta name="description" content="ویدیوهای MUSIC_045 — ویدیوهای خفن من، توی یه گالری سه‌بعدی.">
+<meta name="theme-color" content="#0c0618">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MUSIC_045">
+<meta property="og:title" content="ویدیوهای MUSIC_045 🎬">
+<meta property="og:description" content="ویدیوهای خفن من، توی یه گالری سه‌بعدی.">
+<meta property="og:image" content="https://wwwaliamanikh-creator.github.io/045/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0618'/%3E%3Cpath d='M24 18l22 14-22 14z' fill='%23b794f6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;800&family=Syne:wght@800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;800&family=Syne:wght@800&display=swap"></noscript>
+<script>window.__vj=fetch("videos.json?v="+Math.floor(Date.now()/60000),{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});</script>
+<style>
+:root{--purple:#b794f6;--violet:#7c4dff;--red:#ff2b44;--text:#f3effb;--muted:#8a809f;--grad:linear-gradient(135deg,#ff2b44,#a855f7);--cw:clamp(196px,56vw,320px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#06030d;scrollbar-width:thin;scrollbar-color:#6a43c9 transparent}
+html,body{overflow-x:hidden}
+body{background:transparent;color:var(--text);font-family:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;padding:0 max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+::selection{background:#7c4dff;color:#fff}
+
+/* پس‌زمینه سه‌بعدی (همون کف شطرنجی سایت موزیک) */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(820px 460px at 50% -2%,rgba(124,77,255,.42),transparent 70%),radial-gradient(620px 380px at 8% 8%,rgba(255,43,68,.22),transparent 70%),linear-gradient(180deg,#0d0620,#05030a 58%,#0b0516)}
+.horizon{position:absolute;left:0;right:0;bottom:0;height:56%;perspective:600px;perspective-origin:50% 0;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 38%);mask-image:linear-gradient(180deg,transparent 0,#000 38%)}
+.plane{position:absolute;left:-70%;right:-70%;top:0;height:100%;transform-origin:50% 0;transform:rotateX(70deg);overflow:hidden}
+.grid3{position:absolute;left:0;right:0;top:-64px;height:calc(100% + 64px);background-image:linear-gradient(rgba(183,148,246,.26) 2px,transparent 2px),linear-gradient(90deg,rgba(183,148,246,.26) 2px,transparent 2px);background-size:64px 64px;animation:flow 2.6s linear infinite}
+@keyframes flow{to{transform:translateY(64px)}}
+.sun{position:absolute;left:50%;bottom:44%;width:min(80vw,620px);aspect-ratio:1;margin-left:calc(min(80vw,620px) / -2);border-radius:50%;background:radial-gradient(circle,rgba(255,43,68,.3),rgba(124,77,255,.16) 55%,transparent 70%)}
+.dust{position:absolute;inset:0}
+.dust i{position:absolute;bottom:-12px;left:var(--l);width:var(--s);height:var(--s);border-radius:50%;background:rgba(196,168,255,.8);box-shadow:0 0 8px rgba(168,85,247,.9);opacity:0;animation:rise var(--d) linear var(--dl) infinite}
+@keyframes rise{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.85}100%{transform:translate3d(var(--x),-108vh,0);opacity:0}}
+
+/* ===== بالا: برگشت + عنوان ضخیم سه‌بعدی ===== */
+.top{max-width:1100px;margin:0 auto;padding-top:max(14px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(183,148,246,.35);background:#1a1230;color:var(--text);font:inherit;font-size:14px;padding:10px 18px;border-radius:999px;cursor:pointer;text-decoration:none;box-shadow:0 5px 0 #0c0719,0 10px 18px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s,border-color .15s}
+.btn:hover{border-color:#b794f6}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #0c0719,0 3px 8px rgba(0,0,0,.45)}
+.btn.main{background:var(--grad);border:0;font-weight:800;box-shadow:0 5px 0 #5a1a6e,0 12px 24px rgba(168,85,247,.4)}
+.btn:focus-visible,.vcard:focus-visible,.nav:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.hero{text-align:center;padding:22px 0 0}
+.title{font-family:"Syne","Vazirmatn",sans-serif;font-weight:800;font-size:clamp(44px,13vw,120px);line-height:1;letter-spacing:-.02em;direction:ltr;color:#f3effb;text-shadow:calc(var(--dx,0)*0.011em) calc(var(--dy,1)*0.011em) 0 #8c64eb,calc(var(--dx,0)*0.022em) calc(var(--dy,1)*0.022em) 0 #855ee0,calc(var(--dx,0)*0.033em) calc(var(--dy,1)*0.033em) 0 #7d59d5,calc(var(--dx,0)*0.044em) calc(var(--dy,1)*0.044em) 0 #7653ca,calc(var(--dx,0)*0.055em) calc(var(--dy,1)*0.055em) 0 #6f4dbf,calc(var(--dx,0)*0.066em) calc(var(--dy,1)*0.066em) 0 #6747b4,calc(var(--dx,0)*0.077em) calc(var(--dy,1)*0.077em) 0 #6042a9,calc(var(--dx,0)*0.088em) calc(var(--dy,1)*0.088em) 0 #593c9e,calc(var(--dx,0)*0.099em) calc(var(--dy,1)*0.099em) 0 #513693,calc(var(--dx,0)*0.11em) calc(var(--dy,1)*0.11em) 0 #4a3088,calc(var(--dx,0)*0.121em) calc(var(--dy,1)*0.121em) 0 #432b7d,calc(var(--dx,0)*0.132em) calc(var(--dy,1)*0.132em) 0 #3b2572,calc(var(--dx,0)*0.143em) calc(var(--dy,1)*0.143em) 0 #341f67,calc(var(--dx,0)*0.154em) calc(var(--dy,1)*0.154em) 0 #2d195c,calc(var(--dx,0)*0.165em) calc(var(--dy,1)*0.165em) 0 #251451,calc(var(--dx,0)*0.176em) calc(var(--dy,1)*0.176em) 0 #1e0e46,calc(var(--dx,0)*.1em) calc(var(--dy,1)*.2em) .22em rgba(0,0,0,.55);
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);animation:enter 1s cubic-bezier(.2,.8,.2,1) both}
+.title b{color:#ff4d63;text-shadow:calc(var(--dx,0)*0.011em) calc(var(--dy,1)*0.011em) 0 #c81e3c,calc(var(--dx,0)*0.022em) calc(var(--dy,1)*0.022em) 0 #bf1c39,calc(var(--dx,0)*0.033em) calc(var(--dy,1)*0.033em) 0 #b51b37,calc(var(--dx,0)*0.044em) calc(var(--dy,1)*0.044em) 0 #ac1934,calc(var(--dx,0)*0.055em) calc(var(--dy,1)*0.055em) 0 #a31832,calc(var(--dx,0)*0.066em) calc(var(--dy,1)*0.066em) 0 #99162f,calc(var(--dx,0)*0.077em) calc(var(--dy,1)*0.077em) 0 #90142d,calc(var(--dx,0)*0.088em) calc(var(--dy,1)*0.088em) 0 #87132a,calc(var(--dx,0)*0.099em) calc(var(--dy,1)*0.099em) 0 #7d1128,calc(var(--dx,0)*0.11em) calc(var(--dy,1)*0.11em) 0 #741025,calc(var(--dx,0)*0.121em) calc(var(--dy,1)*0.121em) 0 #6b0e23,calc(var(--dx,0)*0.132em) calc(var(--dy,1)*0.132em) 0 #610c20,calc(var(--dx,0)*0.143em) calc(var(--dy,1)*0.143em) 0 #580b1e,calc(var(--dx,0)*0.154em) calc(var(--dy,1)*0.154em) 0 #4f091b,calc(var(--dx,0)*0.165em) calc(var(--dy,1)*0.165em) 0 #450819,calc(var(--dx,0)*0.176em) calc(var(--dy,1)*0.176em) 0 #3c0616,calc(var(--dx,0)*.1em) calc(var(--dy,1)*.2em) .22em rgba(0,0,0,.55)}
+@keyframes enter{from{opacity:0;transform:perspective(900px) translateY(24px) rotateX(40deg)}to{opacity:1}}
+.tag{margin-top:10px;color:#b9a6e6;font-weight:300}
+
+/* ===== استیج سه‌بعدی (کاروسل Coverflow) ===== */
+.stagewrap{position:relative;max-width:1100px;margin:14px auto 0}
+.stage{position:relative;margin:0;height:calc(var(--cw) * 16 / 9 + 70px);perspective:1500px;perspective-origin:50% 42%;direction:ltr;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.stage:active{cursor:grabbing}
+.stage::after{content:"";position:absolute;left:50%;bottom:14px;width:calc(var(--cw) * 1.5);height:42px;margin-left:calc(var(--cw) * -.75);border-radius:50%;background:radial-gradient(closest-side,rgba(168,85,247,.55),transparent);pointer-events:none}
+.vcard{position:absolute;left:50%;top:18px;width:var(--cw);aspect-ratio:9/16;margin-left:calc(var(--cw) / -2);
+  transform-style:preserve-3d;
+  transform:translateX(calc(var(--d) * var(--cw) * .66)) translateZ(calc(var(--ad) * -170px)) rotateY(calc(var(--d) * -36deg)) scale(calc(1 - var(--ad) * .03));
+  transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s;opacity:calc(1 - var(--ad) * .2);filter:brightness(calc(1 - var(--ad) * .17));outline:0}
+.vcard.is-c{cursor:pointer}
+.face{position:absolute;inset:0;border-radius:24px;overflow:hidden;background:#0f0a1d;border:1px solid rgba(183,148,246,.32);transform-style:preserve-3d;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 30px 50px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.12)}
+.vcard.is-c .face{border-color:#b794f6;box-shadow:0 0 0 1px #b794f6,0 30px 60px -16px rgba(0,0,0,.95),0 0 60px rgba(124,77,255,.45)}
+.face.tilting{transition:transform .08s linear}
+.edge{position:absolute;inset:0;border-radius:24px;background:#150c2a;border:1px solid rgba(183,148,246,.2);transform:translateZ(-18px)}
+.face video,.face .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0b0716}
+.art{display:grid;place-items:center;font-size:54px;color:rgba(255,255,255,.9)}
+.art::after{content:"";position:absolute;inset:0;background:conic-gradient(from 210deg at 50% 120%,transparent,rgba(255,255,255,.08),transparent 40%)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 22%,transparent 55%,rgba(5,2,12,.92));pointer-events:none}
+.glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.22),transparent 62%)}
+.vcard.is-c:hover .glare{opacity:1}
+.cap{position:absolute;right:0;left:0;bottom:0;padding:16px 16px 18px;direction:rtl;text-align:right}
+.cap h3{font-size:17px;font-weight:800;line-height:1.35;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.cap p{margin-top:2px;color:#cdbbf5;font-size:12.5px;font-weight:300}
+.play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(10,5,20,.55);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:22px;color:#fff;opacity:0;transform:scale(.8);transition:opacity .25s,transform .25s;pointer-events:none}
+.vcard.is-c:hover .play{opacity:1;transform:scale(1)}
+@media (hover:none){.vcard.is-c .play{opacity:.9;transform:scale(1)}}
+.ig{position:absolute;top:12px;right:12px;z-index:5;display:inline-flex;align-items:center;gap:6px;direction:rtl;padding:7px 12px;border-radius:999px;background:linear-gradient(135deg,#f58529,#dd2a7b 50%,#8134af);color:#fff;font-size:12.5px;font-weight:500;text-decoration:none;box-shadow:0 6px 16px rgba(221,42,123,.45)}
+.ig:hover{filter:brightness(1.1)}
+.soon{position:absolute;top:12px;left:12px;padding:5px 12px;border-radius:999px;background:rgba(10,5,20,.6);border:1px solid rgba(183,148,246,.4);font-size:12px;color:#d9c9ff}
+
+.nav{position:absolute;top:calc(50% - 10px);z-index:200;width:48px;height:48px;border-radius:50%;border:1px solid rgba(183,148,246,.4);background:#1a1230;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;box-shadow:0 5px 0 #0c0719,0 10px 20px rgba(0,0,0,.5);transition:transform .12s,box-shadow .12s}
+.nav:active{transform:translateY(4px);box-shadow:0 1px 0 #0c0719}
+.nav.l{left:2px}.nav.r{right:2px}
+.nav[disabled]{opacity:.3;pointer-events:none}
+@media (max-width:700px){.info{margin-top:36px}.nav{top:auto;bottom:-6px}.nav.l{left:calc(50% - 112px)}.nav.r{right:calc(50% - 112px)}}
+
+.info{text-align:center;max-width:620px;margin:6px auto 0;min-height:132px}
+.info h2{font-size:22px;font-weight:800}
+.info p{color:#b9a6e6;margin-top:6px;font-weight:300;min-height:22px}
+.info .acts{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.count{margin-top:12px;color:var(--muted);font-size:13px;direction:ltr;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:12px;flex-wrap:wrap;direction:ltr}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(183,148,246,.3);cursor:pointer;transition:transform .2s,background .2s}
+.dots i.on{background:var(--grad);transform:scale(1.5)}
+.hint{text-align:center;color:var(--muted);font-size:12.5px;margin-top:14px}
+
+/* ===== پلیر تمام‌صفحه ===== */
+#m{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(4,2,9,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#m.on{display:flex}
+.mbox{position:relative;width:min(100%,calc((100dvh - 150px) * 9 / 16),460px);animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{opacity:0;transform:perspective(900px) rotateX(18deg) scale(.9)}to{opacity:1;transform:none}}
+.mbox video{display:block;width:100%;aspect-ratio:9/16;max-height:calc(100dvh - 150px);object-fit:contain;background:#000;border-radius:22px;border:1px solid rgba(183,148,246,.4);box-shadow:0 0 0 1px #b794f6,0 30px 80px rgba(0,0,0,.9),0 0 80px rgba(124,77,255,.35)}
+.mx{position:absolute;top:-6px;right:-6px;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(183,148,246,.5);background:#1a1230;color:#fff;font-size:22px;cursor:pointer;transform:translate(30%,-30%)}
+.mrow{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.mt{text-align:center;margin-top:12px;font-weight:800}
+
+@media (min-width:900px){:root{--cw:clamp(280px,22vw,340px)}}
+@media (max-height:600px) and (orientation:landscape){:root{--cw:clamp(150px,30vh,230px)}.title{font-size:44px}.hero{padding-top:6px}}
+@media (prefers-reduced-motion:reduce){.grid3,.dust i,.title{animation:none}.vcard,.face,.title{transition:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="sun"></div><div class="dust" id="dust"></div><div class="horizon"><div class="plane"><div class="grid3"></div></div></div></div>
+
+<div class="top">
+  <a class="btn" href="index.html">→ موزیک‌ها</a>
+  <a class="btn" href="https://www.instagram.com/ali_045_amani?knvt=MWxuNm1ob3BwNjQ0cQ==" target="_blank" rel="noopener noreferrer">◎ اینستاگرام</a>
+</div>
+
+<header class="hero">
+  <h1 class="title" id="title"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ویدیوهای MUSIC_045</span>VID<b>EOS</b></h1>
+  <p class="tag">ویدیوهای خفن من 🎬</p>
+</header>
+
+<div class="stagewrap"><section class="stage" id="stage" aria-label="گالری ویدیوها"></section>
+<button class="nav l" id="pv" aria-label="قبلی">‹</button>
+<button class="nav r" id="nx" aria-label="بعدی">›</button></div>
+
+<section class="info">
+  <h2 id="vt"></h2>
+  <p id="vc"></p>
+  <div class="acts" id="vact"></div>
+  <div class="count" id="cnt"></div>
+  <div class="dots" id="dots"></div>
+</section>
+<p class="hint">بکش یا بزن روی ‹ › — روی ویدیوی وسط بزن تا تمام‌صفحه پخش بشه</p>
+
+<div id="m" role="dialog" aria-modal="true" aria-label="پخش ویدیو">
+  <div class="mbox">
+    <button class="mx" id="mx" aria-label="بستن">×</button>
+    <video id="mv" controls playsinline></video>
+    <div class="mt" id="mtt"></div>
+    <div class="mrow" id="mrow"></div>
+  </div>
+</div>
+
+<script>
+/* ============ لیست ویدیوها: فایل videos.json ============
+  هر ویدیو:  { "title":"اسم", "caption":"توضیح کوتاه", "video":"فایل.mp4", "poster":"کاور.jpg", "insta":"لینک پست اینستاگرام" }
+  poster اختیاریه. اگه videos.json خالی باشه، چند کارت «به‌زودی» نشون داده می‌شه.
+================================================================ */
+const $ = id => document.getElementById(id);
+const REDUCE = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const stage = $("stage");
+let VIDEOS = [], cur = 0, cards = [], isDemo = false;
+const DEMO = [0, 1, 2, 3, 4].map(i => ({ title: "ویدیوی جدید", caption: "به‌زودی اینجاست", demo: true, hue: [265, 330, 290, 350, 250][i] }));
+
+function build(){
+  stage.innerHTML = ""; cards = [];
+  VIDEOS.forEach((v, i) => {
+    const c = document.createElement("div");
+    c.className = "vcard"; c.tabIndex = -1; c.setAttribute("role", "button");
+    const edge = document.createElement("div"); edge.className = "edge";
+    const face = document.createElement("div"); face.className = "face";
+    if(v.demo){
+      const a = document.createElement("div"); a.className = "art"; a.textContent = "▶";
+      a.style.background = "radial-gradient(120% 80% at 50% 10%,hsl(" + v.hue + ",80%,32%),hsl(" + ((v.hue + 40) % 360) + ",70%,10%) 70%)";
+      face.appendChild(a);
+      const s = document.createElement("div"); s.className = "soon"; s.textContent = "به‌زودی"; face.appendChild(s);
+    } else {
+      const vd = document.createElement("video");
+      vd.muted = true; vd.loop = true; vd.playsInline = true; vd.setAttribute("playsinline", ""); vd.preload = "metadata";
+      if(v.poster) vd.poster = encodeURI(v.poster);
+      c._src = encodeURI(v.video || ""); c._v = vd;
+      face.appendChild(vd);
+    }
+    const sh = document.createElement("div"); sh.className = "shade"; face.appendChild(sh);
+    const pl = document.createElement("div"); pl.className = "play"; pl.textContent = "▶"; if(!v.demo) face.appendChild(pl);
+    const cap = document.createElement("div"); cap.className = "cap";
+    const h = document.createElement("h3"); h.textContent = v.title || "";
+    const p = document.createElement("p"); p.textContent = v.caption || "";
+    cap.append(h, p); face.appendChild(cap);
+    const gl = document.createElement("div"); gl.className = "glare"; face.appendChild(gl);
+    c.append(edge, face);
+    if(v.insta){
+      const a = document.createElement("a"); a.className = "ig"; a.href = v.insta; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.innerHTML = "<span>◎</span><span>اینستاگرام</span>"; a.onclick = e => e.stopPropagation(); a.onpointerdown = e => e.stopPropagation();
+      face.appendChild(a);
+    }
+    c.onclick = () => { if(moved) return; i === cur ? openM(i) : go(i); };
+    c.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); i === cur ? openM(i) : go(i); } };
+    stage.appendChild(c); cards.push(c);
+  });
+  const dots = $("dots"); dots.innerHTML = "";
+  VIDEOS.forEach((_, i) => { const d = document.createElement("i"); d.onclick = () => go(i); dots.appendChild(d); });
+  cur = Math.min(cur, VIDEOS.length - 1);
+  layout();
+}
+function layout(){
+  cards.forEach((el, i) => {
+    const d = i - cur, ad = Math.abs(d);
+    el.style.setProperty("--d", d); el.style.setProperty("--ad", Math.min(ad, 4));
+    el.style.zIndex = 100 - ad; el.style.visibility = ad > 3 ? "hidden" : "";
+    el.classList.toggle("is-c", d === 0); el.tabIndex = d === 0 ? 0 : -1;
+    const v = el._v;
+    if(v){
+      if(ad <= 1){ if(!v.getAttribute("src")) v.src = el._src + "#t=0.1"; }
+      else if(v.getAttribute("src")){ v.pause(); v.removeAttribute("src"); v.load(); }
+      if(d === 0 && !REDUCE) v.play().catch(() => {}); else v.pause();
+    }
+  });
+  const v = VIDEOS[cur] || {};
+  $("vt").textContent = v.title || ""; $("vc").textContent = v.caption || "";
+  const act = $("vact"); act.innerHTML = "";
+  if(!v.demo){
+    const b = document.createElement("button"); b.className = "btn main"; b.textContent = "▶ تماشای تمام‌صفحه"; b.onclick = () => openM(cur); act.appendChild(b);
+    if(v.insta){ const a = document.createElement("a"); a.className = "btn"; a.href = v.insta; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "◎ پست اینستاگرام"; act.appendChild(a); }
+  }
+  $("cnt").textContent = (cur + 1) + " / " + VIDEOS.length;
+  [...$("dots").children].forEach((d, i) => d.classList.toggle("on", i === cur));
+  $("pv").disabled = cur === 0; $("nx").disabled = cur === VIDEOS.length - 1;
+}
+function go(i){ i = Math.max(0, Math.min(VIDEOS.length - 1, i)); if(i === cur) return; cur = i; layout(); }
+$("pv").onclick = () => go(cur - 1);
+$("nx").onclick = () => go(cur + 1);
+addEventListener("keydown", e => {
+  if($("m").classList.contains("on")){ if(e.key === "Escape") closeM(); return; }
+  if(e.key === "ArrowLeft") go(cur - 1); else if(e.key === "ArrowRight") go(cur + 1);
+});
+let wT = 0;
+stage.addEventListener("wheel", e => {
+  const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0; if(!d) return;
+  const n = Date.now(); if(n - wT < 450) return; wT = n; go(cur + (d > 0 ? 1 : -1));
+}, { passive: true });
+
+/* ===== کشیدن با موس/انگشت ===== */
+let sx = 0, sy = 0, down = false, moved = false;
+stage.addEventListener("pointerdown", e => { down = true; moved = false; sx = e.clientX; sy = e.clientY; });
+addEventListener("pointermove", e => { if(down && Math.abs(e.clientX - sx) > 10) moved = true; });
+addEventListener("pointerup", e => {
+  if(!down) return; down = false;
+  const dx = e.clientX - sx, dy = e.clientY - sy;
+  if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+  setTimeout(() => { moved = false; }, 0);
+});
+addEventListener("pointercancel", () => { down = false; });
+
+/* ===== کج شدن ویدیوی وسط زیر موس ===== */
+let tEl = null, tRaf = 0, tx = 0, ty = 0;
+if(!REDUCE) stage.addEventListener("pointermove", e => {
+  if(e.pointerType !== "mouse" || down) return;
+  const c = cards[cur]; if(!c) return; const f = c.firstChild.nextSibling;
+  tEl = f; f.classList.add("tilting"); tx = e.clientX; ty = e.clientY;
+  if(!tRaf) tRaf = requestAnimationFrame(() => {
+    tRaf = 0; if(!tEl) return; const r = c.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (tx - r.left) / r.width)), y = Math.max(0, Math.min(1, (ty - r.top) / r.height));
+    tEl.style.setProperty("--ry", ((x - .5) * 16).toFixed(2) + "deg"); tEl.style.setProperty("--rx", ((.5 - y) * 14).toFixed(2) + "deg");
+    tEl.style.setProperty("--mx", (x * 100).toFixed(1) + "%"); tEl.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+  });
+}, { passive: true });
+stage.addEventListener("pointerleave", () => { if(tEl){ tEl.classList.remove("tilting"); tEl.style.setProperty("--rx", "0deg"); tEl.style.setProperty("--ry", "0deg"); tEl = null; } });
+
+/* ===== عنوان سه‌بعدی دنبال موس ===== */
+const ttl = $("title"); let hx = 0, hy = 0, hcx = 0, hcy = 0, hRaf = 0;
+function hTick(){
+  hcx += (hx - hcx) * .12; hcy += (hy - hcy) * .12;
+  ttl.style.setProperty("--ry", (hcx * 14).toFixed(2) + "deg"); ttl.style.setProperty("--rx", (-hcy * 9).toFixed(2) + "deg");
+  hRaf = (Math.abs(hx - hcx) + Math.abs(hy - hcy) > .003) ? requestAnimationFrame(hTick) : 0;
+}
+if(!REDUCE) addEventListener("pointermove", e => {
+  if(e.pointerType !== "mouse" || scrollY > 500) return;
+  hx = (e.clientX / innerWidth - .5) * 2; hy = (e.clientY / innerHeight - .5) * 2; if(!hRaf) hRaf = requestAnimationFrame(hTick);
+}, { passive: true });
+
+/* ===== ذرات ===== */
+if(!REDUCE){
+  const dust = $("dust"), N = innerWidth < 600 ? 10 : 18;
+  for(let i = 0; i < N; i++){
+    const p = document.createElement("i");
+    p.style.cssText = "--l:" + (Math.random() * 100).toFixed(1) + "%;--s:" + (2 + Math.random() * 3).toFixed(1) + "px;--d:" + (9 + Math.random() * 10).toFixed(1) + "s;--dl:-" + (Math.random() * 18).toFixed(1) + "s;--x:" + ((Math.random() - .5) * 120).toFixed(0) + "px";
+    dust.appendChild(p);
+  }
+}
+
+/* ===== پلیر تمام‌صفحه ===== */
+const mv = $("mv");
+function openM(i){
+  const v = VIDEOS[i]; if(!v || v.demo) return;
+  mv.src = encodeURI(v.video); if(v.poster) mv.poster = encodeURI(v.poster); else mv.removeAttribute("poster");
+  $("mtt").textContent = v.title || "";
+  const row = $("mrow"); row.innerHTML = "";
+  if(v.insta){ const a = document.createElement("a"); a.className = "btn main"; a.href = v.insta; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "◎ دیدن پست توی اینستاگرام"; row.appendChild(a); }
+  $("m").classList.add("on"); document.body.style.overflow = "hidden";
+  cards.forEach(c => c._v && c._v.pause());
+  mv.play().catch(() => {});
+}
+function closeM(){
+  mv.pause(); mv.removeAttribute("src"); mv.load(); $("m").classList.remove("on"); document.body.style.overflow = "";
+  const c = cards[cur]; if(c && c._v && !REDUCE) c._v.play().catch(() => {});
+}
+$("mx").onclick = closeM;
+$("m").addEventListener("click", e => { if(e.target === $("m")) closeM(); });
+document.addEventListener("visibilitychange", () => { if(document.hidden) cards.forEach(c => c._v && c._v.pause()); else if(!$("m").classList.contains("on")) layout(); });
+
+(window.__vj || Promise.resolve(null)).then(j => {
+  const list = j && Array.isArray(j.videos) ? j.videos.filter(v => v && v.video) : [];
+  isDemo = !list.length;
+  VIDEOS = isDemo ? DEMO : list;
+  cur = isDemo ? 2 : 0;
+  build();
+});
+</script>
+</body>
+</html>

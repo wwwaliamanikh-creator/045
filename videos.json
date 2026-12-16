@@ -1,0 +1,18 @@
+{
+  "videos": [
+    {
+      "title": "ویدیوی اول",
+      "caption": "",
+      "video": "reel-1.mp4",
+      "poster": "reel-1.jpg",
+      "insta": "https://www.instagram.com/reel/Df5FXnGsIAB/"
+    },
+    {
+      "title": "ویدیوی دوم",
+      "caption": "",
+      "video": "reel-2.mp4",
+      "poster": "reel-2.jpg",
+      "insta": "https://www.instagram.com/reel/Dg92qBKRgK8/"
+    }
+  ]
+}
