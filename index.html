@@ -121,7 +121,7 @@ a{color:inherit}
 
 /* ===== ردیف آهنگ‌ها ===== */
 .tracks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,470px),1fr));gap:0 40px}
-.trk{display:grid;grid-template-columns:26px 56px minmax(0,1fr) 36px 38px;align-items:center;gap:12px;padding:10px 8px;border-radius:16px;cursor:pointer;box-shadow:0 1px 0 var(--line);transition:background .15s}
+.trk{display:grid;grid-template-columns:26px 56px minmax(0,1fr) 34px 36px 38px;align-items:center;gap:12px;padding:10px 8px;border-radius:16px;cursor:pointer;box-shadow:0 1px 0 var(--line);transition:background .15s}
 @media (hover:hover){.trk:hover{background:rgba(255,255,255,.7)}.trk:hover .tp{background:var(--ink);color:var(--paper)}}
 .trk.active{background:#fff;box-shadow:0 1px 0 var(--line),0 14px 30px -16px rgba(21,18,28,.35),inset -4px 0 0 var(--acc)}
 .no{font-family:"Syne",sans-serif;font-weight:800;font-size:13px;color:#a39dab;text-align:center;direction:ltr}
@@ -244,7 +244,7 @@ button,.card,.trk,.soc{touch-action:manipulation}
   .nav{padding:14px 0 12px}.brand{font-size:19px}
   .poster{border-radius:22px}
   .tracks{gap:0}
-  .trk{grid-template-columns:22px 52px minmax(0,1fr) 32px 36px;gap:10px;padding:9px 4px}
+  .trk{grid-template-columns:22px 52px minmax(0,1fr) 34px 32px 36px;gap:10px;padding:9px 4px}
   .tc{width:52px;height:52px;border-radius:12px}
   .group{margin:40px 0 12px}
   .socs{flex-direction:column}.soc{width:100%}
@@ -255,7 +255,7 @@ button,.card,.trk,.soc{touch-action:manipulation}
   .row{gap:10px}.ctl{gap:2px}
   .pb{width:38px;height:38px}.pb.main{width:46px;height:46px}
 }
-@media (max-width:340px){.act{padding:9px 16px;font-size:13px}.pb{width:34px}.bcov{width:40px;height:40px}.trk{grid-template-columns:18px 46px minmax(0,1fr) 30px 34px}.tc{width:46px;height:46px}}
+@media (max-width:340px){.act{padding:9px 16px;font-size:13px}.pb{width:34px}.bcov{width:40px;height:40px}.trk{grid-template-columns:18px 46px minmax(0,1fr) 30px 30px 34px}.tc{width:46px;height:46px}}
 @media (hover:none){.card.active .go{opacity:1}.banner-wrap{animation:sway 7s ease-in-out infinite alternate}}
 @keyframes sway{from{transform:perspective(900px) rotateY(-4deg)}to{transform:perspective(900px) rotateY(4deg)}}
 @media (hover:hover){.banner-wrap{animation:float 6s ease-in-out infinite alternate}}
@@ -275,6 +275,8 @@ button,.card,.trk,.soc{touch-action:manipulation}
   .card.hl .cv::after,.trk.hl{animation:none}
 }
 
+.trk .dl:not(.oncard){width:100%;max-width:34px;aspect-ratio:1;height:auto}.dl{display:inline-grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);color:inherit;text-decoration:none;font-size:15px}
+.dl.oncard{position:absolute;bottom:8px;left:8px;z-index:3;background:#fff;color:#15121c}
 </style>
 </head>
 <body>
@@ -395,9 +397,33 @@ let SONGS = [
   {"name": "Bad G", "singer": "SAMI LOW & Mofleh", "src": "Sami Low & Mofleh - Bad G.m4a", "cover": "cover-sami-low.jpg", "cat": "SAMI LOW"},
   {"name": "Dooset Nadaram", "singer": "SAMI LOW", "src": "Sami Low - Dooset Nadaram.m4a", "cover": "cover-sami-low.jpg", "cat": "SAMI LOW"},
   {"name": "Khaste Shodam", "singer": "SAMI LOW", "src": "Sami Low - Khaste Shodam.m4a", "cover": "cover-sami-low.jpg", "cat": "SAMI LOW"},
-  {"name": "Tazegia", "singer": "SAMI LOW", "src": "Sami Low - Tazegia.m4a", "cover": "cover-sami-low.jpg", "cat": "SAMI LOW"}
+  {"name": "Tazegia", "singer": "SAMI LOW", "src": "Sami Low - Tazegia.m4a", "cover": "cover-sami-low.jpg", "cat": "SAMI LOW"},
+  {"name": "کلکسیون سجاد شاهی - بخش 1", "singer": "SAJAD", "src": "sajad-1.m4a", "cover": "cover-new-sajad.jpg", "cat": "SAJAD"},
+  {"name": "کلکسیون سجاد شاهی - بخش 2", "singer": "SAJAD", "src": "sajad-2.m4a", "cover": "cover-new-sajad.jpg", "cat": "SAJAD"},
+  {"name": "کلکسیون سجاد شاهی - بخش 3", "singer": "SAJAD", "src": "sajad-3.m4a", "cover": "cover-new-sajad.jpg", "cat": "SAJAD"},
+  {"name": "کلکسیون سجاد شاهی - بخش 4", "singer": "SAJAD", "src": "sajad-4.m4a", "cover": "cover-new-sajad.jpg", "cat": "SAJAD"},
+  {"name": "کلکسیون علی گرامی - بخش 1", "singer": "ALI GERAMY", "src": "ali-geramy-1.m4a", "cover": "cover-new-ali-geramy.jpg", "cat": "ALI GERAMY"},
+  {"name": "کلکسیون علی گرامی - بخش 2", "singer": "ALI GERAMY", "src": "ali-geramy-2.m4a", "cover": "cover-new-ali-geramy.jpg", "cat": "ALI GERAMY"},
+  {"name": "کلکسیون سمی‌لون - بخش 1", "singer": "SAMI LOW", "src": "sami-low-1-1.m4a", "cover": "cover-new-sami-low-1.jpg", "cat": "SAMI LOW"},
+  {"name": "کلکسیون سمی‌لون - بخش 2", "singer": "SAMI LOW", "src": "sami-low-1-2.m4a", "cover": "cover-new-sami-low-1.jpg", "cat": "SAMI LOW"},
+  {"name": "کلکسیون سمی‌لون²", "singer": "SAMI LOW", "src": "sami-low-2-1.m4a", "cover": "cover-new-sami-low-2.jpg", "cat": "SAMI LOW"},
+  {"name": "کلکسیون گوچی فلیم - بخش 1", "singer": "Gucci Flame", "src": "gucci-flame-1.m4a", "cover": "cover-new-gucci-flame.jpg", "cat": "Gucci Flame"},
+  {"name": "کلکسیون گوچی فلیم - بخش 2", "singer": "Gucci Flame", "src": "gucci-flame-2.m4a", "cover": "cover-new-gucci-flame.jpg", "cat": "Gucci Flame"},
+  {"name": "کلکسیون گوچی فلیم - بخش 3", "singer": "Gucci Flame", "src": "gucci-flame-3.m4a", "cover": "cover-new-gucci-flame.jpg", "cat": "Gucci Flame"},
+  {"name": "کلکسیون گوچی فلیم - بخش 4", "singer": "Gucci Flame", "src": "gucci-flame-4.m4a", "cover": "cover-new-gucci-flame.jpg", "cat": "Gucci Flame"},
+  {"name": "کلکسیون متین فتاحی - بخش 1", "singer": "Matin Fattahi", "src": "matin-fattahi-1.m4a", "cover": "cover-new-matin-fattahi.jpg", "cat": "Matin Fattahi"},
+  {"name": "کلکسیون متین فتاحی - بخش 2", "singer": "Matin Fattahi", "src": "matin-fattahi-2.m4a", "cover": "cover-new-matin-fattahi.jpg", "cat": "Matin Fattahi"},
+  {"name": "کلکسیون متین فتاحی - بخش 3", "singer": "Matin Fattahi", "src": "matin-fattahi-3.m4a", "cover": "cover-new-matin-fattahi.jpg", "cat": "Matin Fattahi"},
+  {"name": "کلکسیون شایان یو - بخش 1", "singer": "Shayan You", "src": "shayan-you-1.m4a", "cover": "cover-new-shayan-you.jpg", "cat": "Shayan You"},
+  {"name": "کلکسیون شایان یو - بخش 2", "singer": "Shayan You", "src": "shayan-you-2.m4a", "cover": "cover-new-shayan-you.jpg", "cat": "Shayan You"},
+  {"name": "کلکسیون تیجی - بخش 1", "singer": "Tijay", "src": "tijay-1.m4a", "cover": "cover-new-tijay.jpg", "cat": "Tijay"},
+  {"name": "کلکسیون تیجی - بخش 2", "singer": "Tijay", "src": "tijay-2.m4a", "cover": "cover-new-tijay.jpg", "cat": "Tijay"},
+  {"name": "کلکسیون تیجی - بخش 3", "singer": "Tijay", "src": "tijay-3.m4a", "cover": "cover-new-tijay.jpg", "cat": "Tijay"},
+  {"name": "کلکسیون تیجی - بخش 4", "singer": "Tijay", "src": "tijay-4.m4a", "cover": "cover-new-tijay.jpg", "cat": "Tijay"},
+  {"name": "کلکسیون تیجی - بخش 5", "singer": "Tijay", "src": "tijay-5.m4a", "cover": "cover-new-tijay.jpg", "cat": "Tijay"},
+  {"name": "Prime", "singer": "SAJAD & Big Shaggy", "src": "prime-1.m4a", "cover": "cover-new-prime.jpg", "cat": "SAJAD"}
 ];
-const ADDED = SONGS.slice(-12);
+const ADDED = SONGS.slice(-36);
 
 const DEFAULT_COVER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><radialGradient id="g" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#3a0d16"/><stop offset="1" stop-color="#050304"/></radialGradient></defs><rect width="400" height="400" fill="url(#g)"/><circle cx="200" cy="200" r="150" fill="none" stroke="#ff2b44" stroke-opacity=".22" stroke-width="2"/><circle cx="200" cy="200" r="105" fill="none" stroke="#ff2b44" stroke-opacity=".35" stroke-width="2"/><text x="200" y="168" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="46" fill="#f3effb" letter-spacing="2">MUSIC</text><text x="200" y="262" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="104" fill="#ff2b44">_045</text></svg>');
 const $ = id => document.getElementById(id);
@@ -439,6 +465,10 @@ function mkHeart(s){
   hb.onclick = e => { e.stopPropagation(); toggleFav(fk); hb.classList.toggle("on", FAV.has(fk)); };
   return hb;
 }
+function mkDl(s){
+  const a = document.createElement("a"); a.className = "dl"; a.textContent = "⬇"; a.href = encodeURI(s.src || ""); a.download = s.src || "";
+  a.setAttribute("aria-label", "دانلود " + s.name); a.onclick = e => e.stopPropagation(); return a;
+}
 function mkCount(s){ const pc = document.createElement("div"); pc.className = "pc"; pc.dataset.k = songKey(s); showCount(pc); watch(pc); return pc; }
 function mkImg(cls, s, eager){
   const im = document.createElement("img"); if(cls) im.className = cls; im.alt = ""; im.decoding = "async"; im.loading = eager ? "eager" : "lazy"; im.draggable = false;
@@ -457,6 +487,7 @@ function mkCard(i){
   const sh = document.createElement("div"); sh.className = "shine"; cv.appendChild(sh);
   const go = document.createElement("div"); go.className = "go"; go.textContent = "▶"; cv.appendChild(go);
   cv.appendChild(mkHeart(s));
+  const d = mkDl(s); d.classList.add("oncard"); cv.appendChild(d);
   const n = document.createElement("div"); n.className = "name"; n.textContent = s.name;
   const g = document.createElement("div"); g.className = "sg"; g.textContent = s.singer;
   el.append(cv, n, g, mkCount(s)); bindPlay(el, i); return el;
@@ -470,7 +501,7 @@ function mkRow(i, num){
   const g = document.createElement("div"); g.className = "sg"; g.textContent = s.singer;
   tm.append(n, g, mkCount(s));
   const tp = document.createElement("span"); tp.className = "tp"; tp.textContent = "▶";
-  el.append(no, mkImg("tc", s, num <= 6), tm, mkHeart(s), tp); bindPlay(el, i); return el;
+  el.append(no, mkImg("tc", s, num <= 6), tm, mkDl(s), mkHeart(s), tp); bindPlay(el, i); return el;
 }
 function sectionHead(title, count, playIdx, avatar){
   const h = document.createElement("div"); h.className = "group";
@@ -580,10 +611,11 @@ audio.addEventListener("waiting", () => { if(stallT) return; stallT = setTimeout
   const t = audio.currentTime; audio.load(); audio.addEventListener("loadedmetadata", () => { audio.currentTime = t; resume(); }, { once: true });
 }, 12000); });
 const ahead = new Audio(); ahead.preload = "auto";
-audio.addEventListener("playing", () => {
-  fails = 0; unstall();
+audio.addEventListener("playing", () => { fails = 0; unstall(); });
+audio.addEventListener("timeupdate", () => {
+  if(shuffle || !(audio.duration - audio.currentTime < 60)) return;
   const n = SONGS[shown[(shown.indexOf(current) + 1) % shown.length]];
-  if(!shuffle && n && n.src) ahead.src = encodeURI(n.src);
+  if(n && n.src && ahead.dataset.s !== n.src){ ahead.dataset.s = n.src; ahead.src = encodeURI(n.src); }
 });
 
 /* ===== زنده شدن با ریتم آهنگ (فقط دسکتاپ؛ روی گوشی پخش پشت‌زمینه رو خراب نکنه) ===== */
